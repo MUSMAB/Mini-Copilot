@@ -1,0 +1,59 @@
+
+# Mini-Copilot — Python Dependencies
+#
+# Install all dependencies using:
+# python3 -m pip install -r requirements.txt
+#
+# These packages support the backend API, AST-based
+# code analysis, and automated testing.
+
+
+# Backend API
+
+
+# Framework for building the code-completion API.
+fastapi
+
+# ASGI server used to run the FastAPI application.
+uvicorn
+
+# Data validation for API requests and responses.
+pydantic
+
+
+# AST Parsing and Syntax Analysis
+
+
+# Tree-sitter parsing library for analyzing Python
+# code, including incomplete or partially typed code.
+tree-sitter
+
+# Python grammar used by Tree-sitter to parse
+# Python source code.
+tree-sitter-python
+
+
+# Testing
+
+
+# Framework for running automated unit tests,
+# including n-gram and parser tests.
+pytest
+
+
+# Standard Library (No Installation Required)
+
+#
+# The n-gram model and evaluation scripts also use
+# Python's built-in modules, including:
+#
+# collections  - Store n-gram frequency counts.
+# tokenize     - Convert Python code into tokens.
+# ast          - Parse and inspect Python syntax.
+# pathlib      - Manage dataset and result paths.
+# json         - Read/write splits and CV results.
+# statistics   - Calculate mean and standard deviation.
+# random       - Shuffle files and sample code contexts.
+#
+# These are included with Python and do not need
+# to be installed separately.
