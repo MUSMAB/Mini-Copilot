@@ -88,7 +88,7 @@ class NGramModel(Predictor):
         # (1) complete the partially typed identifier; (2) predict a new token
         # immediately after an already complete identifier (e.g. print -> '(').
         history = self._tokenize(context)
-        scores = {w: self._probability(history, w) for w in self._candidates(history) if w}
+        scores = {w: self._probability(history, w) for w in self._candidates(history) if w.strip()}
         match = _IDENTIFIER.search(context)
         if match:
             prefix = match.group()
