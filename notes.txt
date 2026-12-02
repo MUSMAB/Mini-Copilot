@@ -58,7 +58,7 @@ Say a student has typed this so far:
 
     for i in
 
-My models have to guess the next word. A good answer is range, because for i
+The models have to guess the next word. A good answer is range, because for i
 in is very often followed by range in real programs. The models know this
 because, before anyone uses them, they read a lot of real Python code and
 notice patterns like this one. That reading step is called training.
@@ -114,7 +114,7 @@ LEARNING
   and is only scored on test files it has never seen. Scoring on files it
   has seen would be like handing a student the answers.
 - Count table: a table that stores how many times each word followed each
-  context in the training files. Both of my models are built from count
+  context in the training files. Both models are built from count
   tables.
 - Baseline: a simple model that smarter models are compared against. If a
   clever model cannot beat the baseline, the cleverness did not help.
@@ -549,9 +549,11 @@ Step 5. Run the n gram cross validation. From the top folder of the repo:
 
 This runs all 20 settings (word and char, order 1 to 10) with backoff
 smoothing and writes experiments/results/ngram_cv_summary.csv. To use add k
-instead, give the smoothing option the value add-k. The word level settings
-take a few minutes each. The char level settings are much slower and their
-results are not meaningful until the char model is fixed (PART 3).
+instead, give the smoothing option the value add-k. Each word level setting
+can take around 10 minutes (order 7 with backoff took 590 seconds in a test
+run), so the 10 word settings alone can take well over an hour. The char level
+settings are much slower and their results are not meaningful until the
+char model is fixed (PART 3).
 
 Each cross validation run also saves its summary as a JSON file in
 experiments/results, named after the model. The n gram name does not
@@ -780,7 +782,7 @@ table shows the mean over the 5 folds.
 model                               top1      top5      edit dist  valid
 AST model                           0.3680    0.6597    0.5973    0.9725
 n gram, word, order 3, backoff      0.3605    0.6113    0.6008    0.9056
-n gram, word, order 3, add k        0.3605    0.6113    0.6008    0.9056
+n gram, word, order 3, add k        0.3556    0.5852    0.6077    0.8652
 n gram, word, order 10, backoff     0.4123    0.6294    0.5485    0.9186
 
 The best row in each column:
@@ -799,8 +801,8 @@ n gram, word, order 3, backoff
   top1 ###################### 0.361
   top5 ##################################### 0.611
 n gram, word, order 3, add k
-  top1 ###################### 0.361
-  top5 ##################################### 0.611
+  top1 ##################### 0.356
+  top5 ################################### 0.585
 n gram, word, order 10, backoff
   top1 ######################### 0.412
   top5 ###################################### 0.629
