@@ -189,7 +189,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   const RESULTS = [
     { id: "ngram", name: "Word 10-gram", cells: ["0.412 ± 0.016", "0.629 ± 0.012", "0.549 ± 0.016", "0.919 ± 0.004"] },
     { id: "ast", name: "AST", cells: ["0.368 ± 0.007", "0.660 ± 0.006", "0.597 ± 0.007", "0.973 ± 0.003"] },
-    { id: "hybrid", name: "Hybrid", cells: ["0.433 ± 0.015", "0.688 ± 0.012", "0.532 ± 0.015", "0.902 ± 0.004"] }
+    { id: "hybrid", name: "Hybrid (filtered)", cells: ["0.447 ± 0.012", "0.711 ± 0.012", "0.518 ± 0.011", "1.000 ± 0.000"] }
   ];
 
   const KEYWORDS = new Set(("False None True and as assert async await break class continue def del elif else except " +
@@ -584,7 +584,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       models = [
         { id: "ngram", label: "Word 10-gram", available: true },
         { id: "ast", label: "AST", available: true },
-        { id: "hybrid", label: "Hybrid", available: false }
+        { id: "hybrid", label: "Hybrid (filtered)", available: false }
       ];
       showBanner("Can't reach the server. Start it from the repo root with: python frontend/server.py");
     }

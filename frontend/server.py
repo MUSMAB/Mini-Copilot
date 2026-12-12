@@ -3,8 +3,9 @@
 Run from the repo root:   python frontend/server.py
 Then open in a browser:   http://127.0.0.1:8000
 
-It trains the word 10-gram and AST models once on the training split,
-then answers the editor's requests for the top 5 suggestions and for the
+It trains the word 10-gram and AST models once on the training split
+(the hybrid combines the two and filters out suggestions that break the
+syntax), then answers the editor's requests for the top 5 suggestions and for the
 common-pattern findings (POST /api/analyze).
 The editor also reports what it showed and what was accepted or dismissed;
 those events are appended to experiments/editor_logs/{session}.csv.
@@ -34,11 +35,12 @@ from mini_copilot.analysis.patterns import find_patterns
 from mini_copilot.data.loader import load_splits, read_source
 from mini_copilot.models.ast_model import ASTModel
 from mini_copilot.models.hybrid import HybridModel
+from mini_copilot.models.hybrid_filtered import FilteredHybridModel
 from mini_copilot.models.ngram import NGramModel
 from mini_copilot.parsing.tolerant_parser import analyze_context, is_valid_python, repair_partial
 
 PREFIX = re.compile(r"[A-Za-z_]\w*$")
-LABELS = {"ngram": "Word 10-gram", "ast": "AST", "hybrid": "Hybrid"}
+LABELS = {"ngram": "Word 10-gram", "ast": "AST", "hybrid": "Hybrid (filtered)"}
 LOG_DIR = ROOT / "experiments" / "editor_logs"  # tests override this
 LOG_FIELDS = ["timestamp", "session", "model", "event", "rank", "text", "prefix"]
 _LOG_LOCK = threading.Lock()
@@ -61,7 +63,8 @@ def build_models() -> tuple[dict, dict]:
         print(f"Trained {LABELS[key]} in {time.perf_counter() - start:.1f}s")
         models[key] = model
     available = {"ngram": True, "ast": True, "hybrid": False}
-    hybrid = HybridModel(models["ngram"], models["ast"])
+    # The editor's hybrid drops suggestions that would break the syntax (see FilteredHybridModel).
+    hybrid = FilteredHybridModel(HybridModel(models["ngram"], models["ast"]))
     try:
         hybrid.predict("x = ", 5)
         models["hybrid"] = hybrid
@@ -110,7 +113,11 @@ def top_five(model, context: str, prefix: str) -> list[str]:
     direct = [s for s in model.predict(context, 20) if s.strip()]
     if not prefix:
         return direct[:5]
-    at_word_start = model.predict(context[: -len(prefix)], 200)
+    # Completing a half-typed word: identifiers rarely break the syntax, and the syntax filter only looks
+    # at the top 30, which cut mid-word recall from 84% to 71%. So use the unfiltered hybrid inside the
+    # filtered one for this call. The direct call above stays filtered.
+    word_model = model.hybrid if isinstance(model, FilteredHybridModel) else model
+    at_word_start = word_model.predict(context[: -len(prefix)], 200)
     completes = [s for s in at_word_start if s.startswith(prefix) and len(s) > len(prefix)]
     completes += [s for s in direct if s.startswith(prefix) and len(s) > len(prefix) and s not in completes]
     others = [s for s in direct if s not in completes]
