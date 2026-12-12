@@ -201,6 +201,8 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   let timer = null;
   let lastData = null;
   let stats = { accepted: 0, rankSum: 0, saved: 0, ignored: 0 };
+  let popupPrefix = "";
+  const SESSION = new Date().toISOString().replace(/[^0-9A-Za-z]/g, "-");
   const LINE_H = 22;
   const PAD = 12;
   const PAD_X = 14;
@@ -274,6 +276,18 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 
   // ---------- server calls ----------
 
+  // Reports one editor event. Fire and forget: never awaited, and a failure is ignored.
+  function logEvent(event, rank, text, prefix) {
+    try {
+      fetch("/api/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: SESSION, model: active, event: event, rank: rank, text: text, prefix: prefix }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (err) { /* logging must never get in the way of typing */ }
+  }
+
   function scheduleSuggest(showPopup) {
     clearTimeout(timer);
     timer = setTimeout(() => fetchSuggestions(showPopup), 80);
@@ -322,6 +336,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function openPopup(prefix) {
     const wasOpen = popupOpen;
     popupOpen = true;
+    popupPrefix = prefix;
     selected = 0;
     if (!wasOpen) arrowPresses = 0;
     popup.innerHTML = '<div class="head"><span>' + escapeHtml(labelOf(active)) + "</span><span>top " + rows.length + "</span></div><ol>" +
@@ -335,6 +350,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       }).join("") + "</ol>";
     popup.hidden = false;
     placePopup(prefix);
+    if (!wasOpen && rows.length) logEvent("shown", null, null, prefix);
   }
 
   function placePopup(prefix) {
@@ -350,7 +366,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   }
 
   function closePopup(countAsIgnored) {
-    if (popupOpen && countAsIgnored) { stats.ignored++; renderStats(); }
+    if (popupOpen && countAsIgnored) { stats.ignored++; renderStats(); logEvent("dismissed", null, null, popupPrefix); }
     popupOpen = false;
     popup.hidden = true;
   }
@@ -364,6 +380,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function accept(i) {
     const r = rows[i];
     if (!r) return;
+    logEvent("accepted", i + 1, r.text, popupPrefix);
     const cur = editor.selectionStart;
     editor.setRangeText(r.insert, cur - r.replace, cur, "end");
     stats.accepted++;

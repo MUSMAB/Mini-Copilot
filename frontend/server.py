@@ -5,13 +5,19 @@ Then open in a browser:   http://127.0.0.1:8000
 
 It trains the word 10-gram and AST models once on the training split,
 then answers the editor's requests for the top 5 suggestions.
-Nothing outside the frontend/ folder is changed.
+The editor also reports what it showed and what was accepted or dismissed;
+those events are appended to experiments/editor_logs/{session}.csv.
+Nothing else outside the frontend/ folder is changed.
 """
 
+import csv
 import re
 import sys
+import threading
 import time
+from datetime import datetime
 from pathlib import Path
+from typing import Literal
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -30,6 +36,9 @@ from mini_copilot.parsing.tolerant_parser import analyze_context, is_valid_pytho
 
 PREFIX = re.compile(r"[A-Za-z_]\w*$")
 LABELS = {"ngram": "Word 10-gram", "ast": "AST", "hybrid": "Hybrid"}
+LOG_DIR = ROOT / "experiments" / "editor_logs"  # tests override this
+LOG_FIELDS = ["timestamp", "session", "model", "event", "rank", "text", "prefix"]
+_LOG_LOCK = threading.Lock()
 
 
 def load_training_sources() -> list[str]:
@@ -59,14 +68,19 @@ def build_models() -> tuple[dict, dict]:
     return models, available
 
 
-MODELS, AVAILABLE = build_models()
-app = FastAPI(title="Mini Copilot editor")
-
-
 class SuggestRequest(BaseModel):
     code: str
     cursor: int
     models: list[str]
+
+
+class LogEvent(BaseModel):
+    session: str
+    model: str
+    event: Literal["shown", "accepted", "dismissed"]
+    rank: int | None = None
+    text: str | None = None
+    prefix: str
 
 
 def plan_insert(context: str, suggestion: str) -> tuple[str, int]:
@@ -104,48 +118,92 @@ def check(context: str, insert: str, replace: int) -> bool:
         return False
 
 
-@app.get("/")
-def index() -> FileResponse:
-    return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-store"})
+def clean_session(session: str) -> str:
+    """Keeps only [A-Za-z0-9_-] so the session id is safe to use as a file name."""
+    return re.sub(r"[^A-Za-z0-9_-]", "_", session)[:64] or "unknown"
 
 
-@app.get("/api/models")
-def list_models() -> list[dict]:
-    return [{"id": key, "label": LABELS[key], "available": AVAILABLE[key]} for key in LABELS]
+def append_log(event: LogEvent) -> None:
+    """Appends one row to LOG_DIR/{session}.csv, writing the header on the first write."""
+    session = clean_session(event.session)
+    path = LOG_DIR / f"{session}.csv"
+    row = [
+        datetime.now().astimezone().isoformat(timespec="milliseconds"),
+        session,
+        event.model,
+        event.event,
+        "" if event.rank is None else event.rank,
+        "" if event.text is None else event.text,
+        event.prefix,
+    ]
+    with _LOG_LOCK:
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        first_write = not path.exists() or path.stat().st_size == 0
+        with path.open("a", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            if first_write:
+                writer.writerow(LOG_FIELDS)
+            writer.writerow(row)
 
 
-@app.post("/api/suggest")
-def suggest(req: SuggestRequest) -> dict:
-    context = req.code[: max(0, min(req.cursor, len(req.code)))]
-    parsed = analyze_context(context)
-    match = PREFIX.search(context)
-    out = {
-        "prefix": match.group() if match else "",
-        "in_string_or_comment": parsed.in_string_or_comment,
-        "filled": parsed.text[len(context):],
-        "results": {},
-        "latency_ms": {},
-        "errors": {},
-    }
-    for key in req.models:
-        if not AVAILABLE.get(key):
-            out["errors"][key] = "not available"
-            continue
-        start = time.perf_counter()
-        try:
-            raw = top_five(MODELS[key], context, out["prefix"])
-        except Exception as exc:
-            out["errors"][key] = f"{type(exc).__name__}: {exc}"
-            continue
-        out["latency_ms"][key] = round((time.perf_counter() - start) * 1000, 1)
-        rows = []
-        for text in raw:
-            insert, replace = plan_insert(context, text)
-            rows.append({"text": text, "insert": insert, "replace": replace, "valid": check(context, insert, replace)})
-        out["results"][key] = rows
-    return out
+def create_app(models: dict | None = None, available: dict | None = None) -> FastAPI:
+    """Builds the FastAPI app. With no models given, trains them with build_models()."""
+    if models is None:
+        models, built_available = build_models()
+        if available is None:
+            available = built_available
+    elif available is None:
+        available = {key: key in models for key in LABELS}
+    app = FastAPI(title="Mini Copilot editor")
+
+    @app.get("/")
+    def index() -> FileResponse:
+        return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-store"})
+
+    @app.get("/api/models")
+    def list_models() -> list[dict]:
+        return [{"id": key, "label": LABELS[key], "available": available[key]} for key in LABELS]
+
+    @app.post("/api/suggest")
+    def suggest(req: SuggestRequest) -> dict:
+        context = req.code[: max(0, min(req.cursor, len(req.code)))]
+        parsed = analyze_context(context)
+        match = PREFIX.search(context)
+        out = {
+            "prefix": match.group() if match else "",
+            "in_string_or_comment": parsed.in_string_or_comment,
+            "filled": parsed.text[len(context):],
+            "results": {},
+            "latency_ms": {},
+            "errors": {},
+        }
+        for key in req.models:
+            if not available.get(key):
+                out["errors"][key] = "not available"
+                continue
+            start = time.perf_counter()
+            try:
+                raw = top_five(models[key], context, out["prefix"])
+            except Exception as exc:
+                out["errors"][key] = f"{type(exc).__name__}: {exc}"
+                continue
+            out["latency_ms"][key] = round((time.perf_counter() - start) * 1000, 1)
+            rows = []
+            for text in raw:
+                insert, replace = plan_insert(context, text)
+                rows.append({"text": text, "insert": insert, "replace": replace, "valid": check(context, insert, replace)})
+            out["results"][key] = rows
+        return out
+
+    @app.post("/api/log")
+    def log_event(event: LogEvent) -> dict:
+        append_log(event)
+        return {"ok": True}
+
+    return app
 
 
 if __name__ == "__main__":
+    app = create_app()
     print("Open http://127.0.0.1:8000 in your browser (Ctrl+C to stop).")
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
