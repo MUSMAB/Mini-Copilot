@@ -4,7 +4,8 @@ Run from the repo root:   python frontend/server.py
 Then open in a browser:   http://127.0.0.1:8000
 
 It trains the word 10-gram and AST models once on the training split,
-then answers the editor's requests for the top 5 suggestions.
+then answers the editor's requests for the top 5 suggestions and for the
+common-pattern findings (POST /api/analyze).
 The editor also reports what it showed and what was accepted or dismissed;
 those events are appended to experiments/editor_logs/{session}.csv.
 Nothing else outside the frontend/ folder is changed.
@@ -15,6 +16,7 @@ import re
 import sys
 import threading
 import time
+from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
@@ -28,6 +30,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+from mini_copilot.analysis.patterns import find_patterns
 from mini_copilot.data.loader import load_splits, read_source
 from mini_copilot.models.ast_model import ASTModel
 from mini_copilot.models.hybrid import HybridModel
@@ -72,6 +75,10 @@ class SuggestRequest(BaseModel):
     code: str
     cursor: int
     models: list[str]
+
+
+class AnalyzeRequest(BaseModel):
+    code: str
 
 
 class LogEvent(BaseModel):
@@ -194,6 +201,13 @@ def create_app(models: dict | None = None, available: dict | None = None) -> Fas
                 rows.append({"text": text, "insert": insert, "replace": replace, "valid": check(context, insert, replace)})
             out["results"][key] = rows
         return out
+
+    @app.post("/api/analyze")
+    def analyze(req: AnalyzeRequest) -> dict:
+        # Code that is still being typed does not parse, so complete it first (it only adds to the end,
+        # so line numbers stay the same). Code that already parses is analysed as it is.
+        code = req.code if is_valid_python(req.code) else repair_partial(req.code)
+        return {"findings": [asdict(f) for f in find_patterns(code)]}
 
     @app.post("/api/log")
     def log_event(event: LogEvent) -> dict:

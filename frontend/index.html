@@ -71,6 +71,12 @@ select { width: 100%; margin-bottom: 10px; padding: 7px 10px; font: 15px var(--s
 .compare li .text { overflow-wrap: anywhere; }
 .compare li .tag { color: var(--mute); font: 12px var(--sans); }
 .compare li.shared .text { font-weight: 700; }
+.findings { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.findings li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.findings li:first-child { border-top: 0; }
+.findings .ln { color: var(--mute); font: 12px var(--mono); padding-top: 1px; }
+.findings .what small { display: block; color: var(--mute); }
+.findings li.none { display: block; color: var(--mute); }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .figs div { background: var(--zone); border-radius: 6px; padding: 8px 10px; }
 .figs b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
@@ -125,6 +131,12 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       <p class="sub">Bold rows are also in the active model's top 5.</p>
       <select id="compareSelect" aria-label="Comparison model"></select>
       <ol class="compare" id="compareList"></ol>
+    </div>
+
+    <div class="card">
+      <h2>Common patterns</h2>
+      <p class="sub">Checked half a second after you stop typing.</p>
+      <ul class="findings" id="findingsList"><li class="none">Nothing to flag yet.</li></ul>
     </div>
 
     <div class="card">
@@ -202,6 +214,14 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   let lastData = null;
   let stats = { accepted: 0, rankSum: 0, saved: 0, ignored: 0 };
   let popupPrefix = "";
+  let analysisTimer = null;
+  let analysisId = 0;
+  const RULE_NAMES = {
+    if_chain: "Long if/elif chain",
+    range_len: "range(len(...)) loop",
+    list_membership_in_loop: "List lookup in a loop",
+    nested_same_iterable: "Nested loops, same list"
+  };
   const SESSION = new Date().toISOString().replace(/[^0-9A-Za-z]/g, "-");
   const LINE_H = 22;
   const PAD = 12;
@@ -250,6 +270,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
     for (let i = 1; i <= lines; i++) nums += i + (i < lines ? "\n" : "");
     gutter.textContent = nums;
     syncScroll();
+    scheduleAnalysis();
   }
 
   function syncScroll() {
@@ -286,6 +307,39 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
         keepalive: true
       }).catch(() => {});
     } catch (err) { /* logging must never get in the way of typing */ }
+  }
+
+  function scheduleAnalysis() {
+    clearTimeout(analysisTimer);
+    analysisTimer = setTimeout(fetchFindings, 500);
+  }
+
+  async function fetchFindings() {
+    const id = ++analysisId;
+    let data;
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: editor.value })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      data = await res.json();
+    } catch (err) {
+      if (id === analysisId) renderFindings(null);
+      return;
+    }
+    if (id !== analysisId) return; // an older response arrived late, ignore it
+    renderFindings(data.findings);
+  }
+
+  function renderFindings(list) {
+    const box = $("findingsList");
+    if (list === null) { box.innerHTML = '<li class="none">Pattern check unavailable.</li>'; return; }
+    if (!list.length) { box.innerHTML = '<li class="none">Nothing to flag.</li>'; return; }
+    box.innerHTML = list.map((f) =>
+      '<li><span class="ln">Line ' + f.line + '</span><span class="what"><b>' + escapeHtml(RULE_NAMES[f.rule] || f.rule) + "</b> " +
+      escapeHtml(f.message) + "<small>" + escapeHtml(f.suggestion) + "</small></span></li>").join("");
   }
 
   function scheduleSuggest(showPopup) {
