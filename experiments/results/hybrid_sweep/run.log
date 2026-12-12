@@ -1,0 +1,7 @@
+fold 0: 3022 samples, 15 configs, 133s
+fold 1: 2886 samples, 15 configs, 105s
+fold 2: 2944 samples, 15 configs, 133s
+fold 3: 2894 samples, 15 configs, 118s
+fold 4: 2919 samples, 15 configs, 94s
+REPRODUCED hybrid_cv.json
+Saved 15 configuration summaries to /Users/prashaantmudgala/Mini-Copilot/experiments/results/hybrid_sweep/hybrid_sweep_summary.csv

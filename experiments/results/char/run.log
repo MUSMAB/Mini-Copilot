@@ -1,0 +1,18 @@
+char-1gram fold 0: top1=0.0003  top5=0.0056  edit_distance=0.9608  valid=0.5189
+char-1gram fold 1: top1=0.0000  top5=0.0049  edit_distance=0.9608  valid=0.5201
+char-1gram fold 2: top1=0.0003  top5=0.0034  edit_distance=0.9586  valid=0.5289
+char-1gram fold 3: top1=0.0000  top5=0.0041  edit_distance=0.9580  valid=0.5387
+char-1gram fold 4: top1=0.0003  top5=0.0048  edit_distance=0.9567  valid=0.5348
+char-1gram: saved /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char-1gram_backoff_cv.json (818.2s)
+char-2gram fold 0: top1=0.0920  top5=0.2290  edit_distance=0.9008  valid=0.3408
+char-2gram fold 1: top1=0.0963  top5=0.2512  edit_distance=0.8926  valid=0.3600
+char-2gram fold 2: top1=0.0924  top5=0.2347  edit_distance=0.8979  valid=0.3356
+char-2gram fold 3: top1=0.0909  top5=0.2322  edit_distance=0.8986  valid=0.3372
+char-2gram fold 4: top1=0.1055  top5=0.2384  edit_distance=0.8839  valid=0.3621
+char-2gram: saved /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char-2gram_backoff_cv.json (1017.9s)
+char-3gram fold 0: top1=0.1466  top5=0.3488  edit_distance=0.8371  valid=0.5625
+char-3gram fold 1: top1=0.1476  top5=0.3534  edit_distance=0.8320  valid=0.5638
+char-3gram fold 2: top1=0.1410  top5=0.3543  edit_distance=0.8391  valid=0.5557
+char-3gram fold 3: top1=0.1396  top5=0.3497  edit_distance=0.8397  valid=0.5373
+char-3gram fold 4: top1=0.1535  top5=0.3542  edit_distance=0.8267  valid=0.5505
+char-3gram: saved /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char-3gram_backoff_cv.json (2771.1s)

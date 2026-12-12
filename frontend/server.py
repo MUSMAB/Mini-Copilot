@@ -62,15 +62,10 @@ def build_models() -> tuple[dict, dict]:
         model.train(sources)
         print(f"Trained {LABELS[key]} in {time.perf_counter() - start:.1f}s")
         models[key] = model
-    available = {"ngram": True, "ast": True, "hybrid": False}
     # The editor's hybrid drops suggestions that would break the syntax (see FilteredHybridModel).
-    hybrid = FilteredHybridModel(HybridModel(models["ngram"], models["ast"]))
-    try:
-        hybrid.predict("x = ", 5)
-        models["hybrid"] = hybrid
-        available["hybrid"] = True
-    except NotImplementedError:
-        print("Hybrid model is not implemented yet, so it is disabled in the editor.")
+    models["hybrid"] = FilteredHybridModel(HybridModel(models["ngram"], models["ast"]))
+    models["hybrid"].predict("x = ", 5)  # warm-up call
+    available = {"ngram": True, "ast": True, "hybrid": True}
     return models, available
 
 

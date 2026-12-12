@@ -488,7 +488,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function renderSwitch() {
     $("modelSwitch").innerHTML = models.map((m) =>
       '<button type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === active) + '"' + (m.available ? "" : " disabled") + ">" +
-      escapeHtml(m.label) + (m.available ? "" : "<small>not built yet</small>") + "</button>").join("");
+      escapeHtml(m.label) + (m.available ? "" : "<small>unavailable</small>") + "</button>").join("");
     $("compareSelect").innerHTML = models.filter((m) => m.available && m.id !== active).map((m) =>
       '<option value="' + m.id + '"' + (m.id === compare ? " selected" : "") + ">" + escapeHtml(m.label) + "</option>").join("");
     $("activeLabel").textContent = "model: " + labelOf(active);

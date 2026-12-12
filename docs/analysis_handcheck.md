@@ -1,6 +1,6 @@
 # Hand check of the code-analysis findings on real code
 
-This page records how we checked, by hand, a random sample of what the four analysis rules (`backend/mini_copilot/analysis/patterns.py`) flag in real code. It supports Section 7.3 of [report.md](report.md) and the code-analysis item in the README.
+This page records how we checked, by hand, a random sample of what the four analysis rules (`backend/mini_copilot/analysis/patterns.py`) flag in real code. It supports Section 7.4 of [report.md](report.md) and the code-analysis item in the README.
 
 ## What we did
 
@@ -84,4 +84,3 @@ Locations are relative to `data/raw/`.
 - **A correct finding is often not a useful one.** Only 5 of 20 were worth acting on. Every `nested_same_iterable` finding in the sample was an all-pairs loop that the algorithm needs. For `list_membership_in_loop` the advice "build a set before the loop" often does not fit, because the list is built inside the loop. `range_len` was the most useful rule (3 of 5).
 - **These numbers are rough.** The sample is small (5 per rule), 13 of the 20 locations are in TheAlgorithms/Python (a collection of short educational algorithms), and two findings (13 and 14) come from one file. The sample is 5 per rule, not in proportion to the findings, and `range_len` is 149 of the 189 findings, so the 95% is not a precision over all 189.
 - **We measured precision only.** We did not look for places the rules miss, so there is no recall.
-- Before this check we had looked at only two of the flagged locations. This check replaces that.

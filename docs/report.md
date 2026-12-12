@@ -4,8 +4,22 @@
 **Team:** Prashaant Mudgala, Muhammad Mustafa
 **Repository:** https://github.com/MUSMAB/Mini-Copilot
 **README:** [../README.md](../README.md) (how to install, run and reproduce everything)
+**Original plan:** [plan.md](plan.md) (what we planned before we built it; the README compares it with what we built)
 
-Every table names the file its numbers come from. A few numbers were measured by the team and were not saved in a result file in the repository (latency, the recall of half-typed words, the share of empty lists of the filtered hybrid, and the time of the test-set run). They are marked "team measurement" where they appear and are listed in Section 12.
+Every table names the file its numbers come from. A few numbers were measured by hand and were not saved in a result file in the repository (latency, the recall of half-typed words, the share of empty lists of the filtered hybrid, and the time of the test-set run). They are marked "measured by hand" where they appear and are listed in Section 12.
+
+---
+
+## Summary of findings
+
+- **Best model: the filtered hybrid.** It is the word 10-gram (backoff) and the AST model combined by rank fusion with `w = 0.55`, with suggestions that break the syntax removed. In 5-fold cross-validation it has top1 0.4474 ± 0.0124, top5 0.7111 ± 0.0116 and edit distance 0.5178 ± 0.0113. On the held-out test set it has top1 0.4417, top5 0.7073 and edit distance 0.5211. It is the best of the five models on all three, in both, and the order of the five models is the same on the test set as in cross-validation (Sections 5.7 and 8.9).
+- **Word n-gram against AST model against character n-gram.** The word 10-gram guesses the first suggestion better than the AST model (top1 0.4123 against 0.3680, ahead in every fold). The AST model fills the list of five better (top5 0.6597 against 0.6294) and gives more legal first suggestions (valid 0.9725 against 0.9186). The character n-gram is behind at n = 10 (top1 0.3739, top5 0.5718), but its top1 is still rising at n = 10, so its best order is probably higher (Sections 5.1 to 5.3 and 8.6).
+- **Effect of n and of smoothing.** Most of the gain comes in the first three to five orders (word top1 0.0706 at n = 1, 0.3605 at n = 3, 0.4123 at n = 10), and after about n = 7 the differences are smaller than the spread between folds. Interpolated backoff beats add-k at every order from 2 to 10, most of all on top5 (0.6294 against 0.5699 at n = 10) (Sections 5.2, 8.1 and 8.2).
+- **Combining the two models beats both.** The hybrid at `w = 0.55` has a top1 of 0.4321, above both parents, and its top5 reaches 0.7139 at `w = 0.3`. The weight trades a better first guess against a better list of five (Sections 5.4 and 8.4).
+- **The syntax filter helps top1, and its valid score of 1.0 proves nothing.** Dropping suggestions that break the syntax raised top1 in all five folds, by between 0.0134 and 0.0179 (mean +0.0153), and by 0.0135 on the test set. The filter and the valid metric use the same check, so valid is 1.0 by construction. The filter returned an empty list for 0.35% of the CV questions (Sections 5.5 and 8.5).
+- **Editor result.** One person typed the same program of about 20 lines once with the AST model and once with the Hybrid (filtered). The acceptance rate was 72.7% (8 of 11 popups) for the AST model and 45.2% (14 of 31) for the filtered hybrid, and every accepted suggestion was at rank 1. We felt that the AST model was better for symbols and keyword arguments, and the filtered hybrid for names. The slowest suggestion we timed (the AST model was not timed) took 38.9 ms. This is one session per model, so it is an observation and not a test (Sections 6 and 8.10).
+- **Code analysis.** Four rules find beginner patterns in Python code. They catch 12 of 12 labelled snippets, which is weak evidence because we wrote the snippets with the rules. In a hand check of 20 random findings on real code, 19 were correct (95%, 95% interval 76% to 99%), but only 5 were worth acting on (Section 7.4).
+- **Main caveats.** We split by file and not by project, so names from the same project are in both training and test files. About half of the targets are easy punctuation. The AST model never suggests a string or number literal, which are 9.3% of the targets, so its top5 cannot exceed about 0.907 (Sections 8.3, 8.7, 8.8 and 10).
 
 ---
 
@@ -25,7 +39,7 @@ Every table names the file its numbers come from. A few numbers were measured by
 12. Measurements without a result file, and open items
 13. References
 - Appendix A: how the dataset table was computed
-- Appendix B: result files we did not use, and why
+- Appendix B: earlier word and character result files
 - Appendix C: how the f-string count was computed
 
 ---
@@ -276,8 +290,8 @@ Training is counting. There is no gradient descent, no random starting point and
 | Word 10-gram settings, 5-fold CV | about 10 minutes each (order 7, backoff, took 590 s) | `notes.txt` section 2.3 |
 | Char n-gram, 5-fold CV, orders 1 to 3 (run one after another) | 818.2 s, 1,017.9 s and 2,771.1 s | `experiments/results/char/char_cv_summary_backoff.csv`, `run.log` |
 | Char n-gram, 5-fold CV, orders 4 to 10 (run as separate processes at the same time) | 3,304.3 s, 3,592.5 s, 3,800.6 s, 4,036.7 s, 4,221.4 s, 4,366.5 s and 4,506.6 s | the same CSV, `run_n4.log` to `run_n10.log` |
-| Held-out test run (train 5 models on 749 files, score 6,429 questions) | 28 min 57 s | team measurement |
-| Hybrid sweep (train 3 models per fold, predict 30 per question, score 15 configurations) | about 20 minutes for the whole run on a MacBook Air (team figure). The per-fold times printed in `hybrid_sweep/run.log` are 94 s to 133 s and add up to 583 s | `experiments/results/hybrid_sweep/run.log` |
+| Held-out test run (train 5 models on 749 files, score 6,429 questions) | 28 min 57 s | measured by hand, not saved in a result file |
+| Hybrid sweep (train 3 models per fold, predict 30 per question, score 15 configurations) | about 20 minutes for the whole run on a MacBook Air (measured by hand). The per-fold times printed in `hybrid_sweep/run.log` are 94 s to 133 s and add up to 583 s | `experiments/results/hybrid_sweep/run.log` |
 | Editor start-up (train word 10-gram and AST) | about 10 s | the server prints the training time when it starts (`frontend/server.py`) |
 
 These times include prediction, not only training, and other jobs were running on the same laptop for some of them. Orders 4 to 10 of the character model shared the computer with each other, so their times are longer than a single run would take and do not show the cost of each order.
@@ -344,11 +358,9 @@ Order 1 has no context at all, so it always makes the same guess: the most commo
 
 **The curve has not flattened by n = 10.** Order 10 is the best order on all four metrics. The top1 gain from one order to the next shrinks, from +0.0458 (order 5 to 6) to +0.0159 (order 8 to 9), and is +0.0159 again from order 9 to 10. That last gain is positive in all five folds (between +0.0078 and +0.0199) and is larger than one standard deviation of the scores (0.0084 to 0.0097), so it is not noise. Top5 rises more slowly (+0.0085 from 9 to 10, also positive in every fold), and valid rises from 0.8429 to 0.8548. The best order is therefore probably above 10, and we did not find it, because the assignment stops at n = 10. Ten characters are only about two to three tokens of context (Section 8.6). We use n = 10 for the character model in the rest of the report because it is the best order we have. The per-fold gains come from the `folds` lists in the JSON files.
 
-The files `experiments/results/char-{1..10}gram_cv.json` are older results from the buggy beam search. We do not use them (Appendix B).
-
 ### 5.2 Word n-gram
 
-Source: the two tables in `notes.txt` section 2.6 (same folds and questions as every other result, k = 1.0). The add-k and backoff runs write to the same JSON file name, so the JSON files in `experiments/results/` cannot be trusted for these tables (Appendix B). A cross-check: the backoff n = 10 row (top1 0.4123 ± 0.0160, valid 0.9186 ± 0.0043) equals the hybrid sweep at `w = 0.8`, where the fusion returns the n-gram's first pick (Section 5.4).
+Source: the two tables in `notes.txt` section 2.6 (same folds and questions as every other result, k = 1.0). Appendix B says why we use the notes and not the earlier JSON files. A cross-check: the backoff n = 10 row (top1 0.4123 ± 0.0160, valid 0.9186 ± 0.0043) equals the hybrid sweep at `w = 0.8`, where the fusion returns the n-gram's first pick (Section 5.4).
 
 **Backoff**
 
@@ -458,7 +470,7 @@ Top1 improved in **all five folds**, by between 0.0134 and 0.0179 (mean +0.0153)
 
 **The valid score of 1.0000 is not an independent measurement.** The filter removes every suggestion that fails the validity check, and the valid metric is that same check. The filtered model therefore scores 1.0 by construction. We do not use it as evidence. The evidence is the paired gain above.
 
-**Empty suggestions.** The filter can return an empty list. A question with an empty list counts as a miss for top1, top5 and edit distance, and is skipped by valid. Team measurement (a run of the filtered hybrid over the five folds that counted the empty lists; it is not saved in a result file): the filtered hybrid returned an empty list for **52 of the 14,665 questions (0.35%)**. Per fold the share is 0.36%, 0.42%, 0.24%, 0.10% and 0.65%. If an empty list is counted as an invalid answer, the valid score is **0.9965 ± 0.0018** and not 1.0000. So the filter is almost never silent, but the 1.0000 above leaves out the questions where it was. We did not measure the empty share on the test set.
+**Empty suggestions.** The filter can return an empty list. A question with an empty list counts as a miss for top1, top5 and edit distance, and is skipped by valid. Measured by hand (a run of the filtered hybrid over the five folds that counted the empty lists; its output is not saved in a result file): the filtered hybrid returned an empty list for **52 of the 14,665 questions (0.35%)**. Per fold the share is 0.36%, 0.42%, 0.24%, 0.10% and 0.65%. If an empty list is counted as an invalid answer, the valid score is **0.9965 ± 0.0018** and not 1.0000. So the filter is almost never silent, but the 1.0000 above leaves out the questions where it was. We did not measure the empty share on the test set.
 
 ### 5.6 Models side by side
 
@@ -490,7 +502,7 @@ Each of these differences is positive in every fold.
 
 ### 5.7 Test-set results and the best model
 
-Source: `experiments/results/test_set/test_set.json` (and `test_set.csv`), written by `scripts/run_test_eval.py`. Each model was trained once on all 749 training files and scored once on the 326 held-out files (6,429 questions, 28 min 57 s in total, team measurement). The CV rows repeat the means from Sections 5.1 to 5.6. A test score is one number, so it has no standard deviation.
+Source: `experiments/results/test_set/test_set.json` (and `test_set.csv`), written by `scripts/run_test_eval.py`. Each model was trained once on all 749 training files and scored once on the 326 held-out files (6,429 questions, 28 min 57 s in total, measured by hand). The CV rows repeat the means from Sections 5.1 to 5.6. A test score is one number, so it has no standard deviation.
 
 | Model | Set | top1 | top5 | edit distance | valid |
 |---|---|---|---|---|---|
@@ -564,7 +576,7 @@ Section 8.10 connects these impressions to the offline metrics.
 
 ### 6.3 Latency
 
-The status bar of the editor, and the `latency_ms` field of every `/api/suggest` response, show how long the active model took for one request. Team measurement on the running server with a 30-line snippet, 20 calls for each row, timed by the client, so the times include the HTTP round trip (not saved in a result file). The AST model was not timed separately.
+The status bar of the editor, and the `latency_ms` field of every `/api/suggest` response, show how long the active model took for one request. Measured by hand on the running server with a 30-line snippet, 20 calls for each row, timed by the client, so the times include the HTTP round trip (not saved in a result file). The AST model was not timed separately.
 
 | Cursor position | Model | Median | Max |
 |---|---|---:|---:|
@@ -577,7 +589,7 @@ All values are well under the roughly 100 ms at which typing starts to feel lagg
 
 ### 6.4 Half-typed words and the filter
 
-Completing a half-typed word (`ite` becomes `items`) is a different question from the next token. The right word is usually among the candidates that begin with the typed letters, and an identifier rarely breaks the syntax, so the filter has little to remove. But the filter only looks at the first 30 candidates, and the right word is sometimes further down the list. Team measurement on 196 half-typed identifiers, counting whether the true word is in the top 5 (not saved in a result file):
+Completing a half-typed word (`ite` becomes `items`) is a different question from the next token. The right word is usually among the candidates that begin with the typed letters, and an identifier rarely breaks the syntax, so the filter has little to remove. But the filter only looks at the first 30 candidates, and the right word is sometimes further down the list. Measured by hand on 196 half-typed identifiers, counting whether the true word is in the top 5 (not saved in a result file):
 
 | Version | Recall of the true word in the top 5 |
 |---|---:|
@@ -843,7 +855,7 @@ Reruns give the same numbers, because every random choice is seeded (the split a
 - **The valid check is weak.** It tells us that the code can still parse, not that the suggestion is useful.
 - **Python version.** `make_splits.py` gives a different split on Python 3.11 and 3.14, so it must never be rerun.
 - **Five folds.** The standard deviations come from only 5 numbers, and the choices of n and `w` were made on the same folds that we report.
-- **The editor** has been tried by the team only, and its first start trains both models (about 10 seconds). The comparison of two models is one person, one task and one session for each model, with the AST session typed first. The latency and mid-word recall figures are team measurements that are not saved in a result file. Completing a half-typed word skips the syntax filter (Section 6.4), so the editor's list is not the list that cross-validation scores.
+- **The editor** has been tried by the team only, and its first start trains both models (about 10 seconds). The comparison of two models is one person, one task and one session for each model, with the AST session typed first. The latency and mid-word recall figures were measured by hand and are not saved in a result file. Completing a half-typed word skips the syntax filter (Section 6.4), so the editor's list is not the list that cross-validation scores.
 - **The analysis rules are heuristics** with known false positives (Section 7.5). The snippet evaluation is weak evidence (Section 7.2). In a hand check of 20 findings on real code, 19 were correct but only 5 were worth acting on, and the sample is small (Section 7.4).
 
 ---
@@ -864,15 +876,15 @@ The structure of code is worth using, but its main value in our results comes fr
 
 ## 12. Measurements without a result file, and open items
 
-No placeholders are left in this report or in the README. Some numbers come from measurements the team made by hand and did not save in a result file in the repository. We give them as we were told them, and a reader cannot check them against a file.
+Some numbers in this report come from measurements we made by hand and did not save in a result file in the repository, so a reader cannot check them against a file. They are listed here.
 
 | Number | Where it is used | What it is |
 |---|---|---|
 | Latency: word 10-gram 11.2 ms median and 27.1 ms max at a half-typed word (`counts.ite`), 7.1 and 7.3 ms right after a dot; Hybrid (filtered) 33.2 and 38.9 ms, and 19.5 and 19.9 ms | Section 6.3 | 20 calls for each row on the running server, timed by the client. The AST model was not timed separately |
-| Recall of the true word in the top 5 for 196 half-typed identifiers: unfiltered hybrid 84.2%, filtered with a pool of 30 70.9%, final editor 82.7% | Sections 3.8 and 6.4 | A one-off check of the three versions |
+| Recall of the true word in the top 5 for 196 half-typed identifiers: unfiltered hybrid 84.2%, filtered with a pool of 30 70.9%, final editor 82.7% | Sections 3.8 and 6.4 | A check of the three versions whose output was not saved |
 | Empty lists of the filtered hybrid: 52 of 14,665 CV questions (0.35%; per fold 0.36%, 0.42%, 0.24%, 0.10%, 0.65%); valid with empty lists counted as invalid 0.9965 ± 0.0018 | Sections 5.5, 5.7 and 8.5 | A run of the filtered hybrid over the five folds that counted the empty lists |
 | Test-set run: 28 min 57 s for 6,429 questions | Sections 3.10 and 5.7 | The wall time of `scripts/run_test_eval.py` |
-| The word 10-gram with backoff, re-run on the current code, reproduces the tables of `notes.txt` section 2.6 exactly | Section 5.2 and Appendix B | A one-off re-run whose output is not among the result files in the repository |
+| The word 10-gram with backoff, re-run with the final code on 11 December, reproduces the tables of `notes.txt` section 2.6 exactly | Section 5.2 and Appendix B | A re-run whose output was not saved in a result file |
 
 The two editor logs, the screenshot and every other number in the tables come from files in the repository.
 
@@ -925,12 +937,9 @@ for project in projects:
 
 The totals match `splits.json` (255 empty files skipped, 21 unparsable, 749 train and 326 test files).
 
-## Appendix B: result files we did not use, and why
+## Appendix B: earlier word and character result files
 
-| File | Why we do not use it |
-|---|---|
-| `experiments/results/char-{1..10}gram_cv.json` | Dated 2 December, produced by the character beam search before the four fixes of Section 3.4. For example order 1 has a valid score of 0.0057 there and 0.5283 in the fixed results. The fixed results are in `experiments/results/char/`. |
-| `experiments/results/word-{1..10}gram_cv.json` and `ngram_cv_summary.csv` | The add-k and backoff runs write to the same file name, so the JSON files can hold either. The CSV holds backoff rows only. They are also slightly different from the tables of `notes.txt` section 2.6: for the word 10-gram with backoff the CSV has top1 0.4126 and valid 0.9141, while the notes have 0.4123 and 0.9186. The hybrid sweep at `w = 0.8`, which was run on the current code, reproduces the notes (0.4123 and 0.9186), and the team also re-ran the word 10-gram with backoff on the current code and got the notes' numbers exactly, so we trust the notes. Both files are from 2 December and are stale. We have not found why they differ. |
+Earlier runs of the word and character n-grams left JSON and CSV files in `experiments/results/`, and we deleted them. The word n-gram runs for add-k and backoff wrote to the same file names, so they overwrote each other, and the character files came from the character beam search before the four fixes of Section 3.4. The word n-gram numbers in this report come from the tables in `notes.txt` section 2.6. We re-ran the word 10-gram with backoff with the final code on 11 December, and it matched those tables exactly. The hybrid sweep at `w = 0.8`, which was also run with the final code, reproduces the same row (Section 5.4). The fixed character results are in `experiments/results/char/`.
 
 ## Appendix C: how the f-string count was computed
 

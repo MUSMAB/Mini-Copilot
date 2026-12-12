@@ -1,7 +1,6 @@
 """Draw the report's charts from the result files. Writes PNGs to docs/img/.
 
-Run from the repo root (it can be re-run at any time; orders that have not
-finished yet are simply left out):
+Run from the repo root (it can be re-run at any time):
     .venv/bin/python scripts/make_charts.py
 
 Charts:
@@ -11,15 +10,9 @@ Charts:
     model_comparison.png     top1, top5 and valid of the best model of each kind
 
 Where the numbers come from (nothing is typed in here):
-    word n-gram, backoff and add-k   the two tables in notes.txt section 2.6.
-                                     experiments/results/word-*gram_cv.json and
-                                     ngram_cv_summary.csv are not used: add-k and
-                                     backoff runs overwrote each other, and they
-                                     do not match the notes (see docs/report.md).
+    word n-gram, backoff and add-k   the two tables in notes.txt section 2.6
+                                     (see Appendix B of docs/report.md)
     char n-gram, backoff             experiments/results/char/char-{n}gram_backoff_cv.json
-                                     (the char-*gram_cv.json files directly in
-                                     experiments/results/ come from the old, buggy
-                                     beam search and are never read)
     AST                              experiments/results/ast_cv.json
     hybrid and filtered hybrid       experiments/results/hybrid_sweep/hybrid_sweep_summary.csv
 
@@ -104,7 +97,7 @@ def read_char_results() -> dict[int, dict[str, tuple[float, float]]]:
         try:
             found[n] = read_summary(path)
         except (json.JSONDecodeError, KeyError):
-            print(f"  skipping {path.name}: not a finished result yet")
+            print(f"  skipping {path.name}: not a complete result file")
     return found
 
 
