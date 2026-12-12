@@ -1,0 +1,5080 @@
+{
+ "n_samples": 100,
+ "samples": [
+  {
+   "context_len": 92,
+   "context_sha256": "897c3a7c4abcecba92b3205f87270bf588db3af962532cbec10fb12ec6976f5d",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "import",
+     "(",
+     "=",
+     ".",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "import",
+     "(",
+     "\"",
+     ")",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "import",
+     "(",
+     ",",
+     ")",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     "import",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word3_backoff": [
+     "(",
+     "import",
+     ",",
+     ")",
+     "="
+    ]
+   },
+   "target": "import"
+  },
+  {
+   "context_len": 112,
+   "context_sha256": "e2e9ab858458c64de0fb13545b2285d36c1f5652db1f4ab8b04c53483eae8baf",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "from",
+     "def",
+     "if",
+     "class",
+     "@"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "from",
+     "\"",
+     "def",
+     "\"\"",
+     "if"
+    ],
+    "word10_add-k": [
+     "from",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "from",
+     "def",
+     "if",
+     "assert",
+     "return"
+    ],
+    "word3_add-k": [
+     "from",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "from",
+     "def",
+     "if",
+     "assert",
+     "return"
+    ]
+   },
+   "target": "if"
+  },
+  {
+   "context_len": 769,
+   "context_sha256": "1eb093f72ecf9c8b9f6e82b2e80b30331fb8190f46521a50577a3933768500a1",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "width",
+     "renderable",
+     "console",
+     "measure",
+     "jupyter"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "memory",
+     "width",
+     "\"",
+     "renderable",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "memory",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "memory",
+     "line_numbers",
+     "code_width",
+     "indent_guides",
+     "show_level"
+    ],
+    "word3_add-k": [
+     "duals",
+     "real",
+     "_theme",
+     "background_style",
+     "_children"
+    ],
+    "word3_backoff": [
+     "duals",
+     "real",
+     "_theme",
+     "background_style",
+     "_children"
+    ]
+   },
+   "target": "width"
+  },
+  {
+   "context_len": 881,
+   "context_sha256": "157b3cac2277ecacf51ecb69c7e7a6d27f5254e814336995a90f3b2f04b091fa",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "self",
+     "JupyterMixin",
+     "width",
+     "options"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     "self",
+     "color",
+     "0",
+     "width"
+    ],
+    "word10_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word10_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ]
+   },
+   "target": "min"
+  },
+  {
+   "context_len": 1035,
+   "context_sha256": "d59d388697c468a9972e1b8032daca9bb6b6bc44a94fc4491f19411d9a372f69",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "=",
+     "("
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ":",
+     ",",
+     "\"",
+     ")",
+     "("
+    ],
+    "word10_add-k": [
+     ":",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ":",
+     "=",
+     ".",
+     "import",
+     ","
+    ],
+    "word3_add-k": [
+     ":",
+     "=",
+     ".",
+     "\"",
+     "\"\""
+    ],
+    "word3_backoff": [
+     "=",
+     ":",
+     ".",
+     "import",
+     ","
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 1080,
+   "context_sha256": "385408ccd4215ca32efe63de504b6afd7439a1c9d4a039eddaf9c379b681e8c8",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "->",
+     ":",
+     ",",
+     ")",
+     "=="
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "->",
+     "!=",
+     ":",
+     ",",
+     ")"
+    ],
+    "word10_add-k": [
+     "->",
+     "!=",
+     "\"",
+     "\"\"",
+     "%"
+    ],
+    "word10_backoff": [
+     "->",
+     ",",
+     ":",
+     ")",
+     "=="
+    ],
+    "word3_add-k": [
+     "->",
+     "!=",
+     "\"",
+     "\"\"",
+     "%"
+    ],
+    "word3_backoff": [
+     "->",
+     ",",
+     ":",
+     ")",
+     "=="
+    ]
+   },
+   "target": "->"
+  },
+  {
+   "context_len": 1120,
+   "context_sha256": "589a6cd88485690a76de864f5a2d43e7fb01e1b6205229336da47ab0a94c881e",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     ":",
+     "(",
+     "and",
+     "==",
+     "is"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ":",
+     ",",
+     "(",
+     "=="
+    ],
+    "word10_add-k": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "\""
+    ],
+    "word10_backoff": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "in"
+    ],
+    "word3_add-k": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "\""
+    ],
+    "word3_backoff": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "in"
+    ]
+   },
+   "target": "is"
+  },
+  {
+   "context_len": 1176,
+   "context_sha256": "8433094d909f941efa44557a4570b2b31137319535adcc5c912afebbe389f4d0",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "self",
+     ")",
+     "options",
+     "min",
+     "JupyterMixin"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     "self",
+     "color",
+     "0",
+     "options"
+    ],
+    "word10_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word10_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ]
+   },
+   "target": "self"
+  },
+  {
+   "context_len": 1186,
+   "context_sha256": "4b3b7ac06dc1f6fe0ece350dd3d662ef8a92532fe5d0596f53a124fec12b243f",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "(",
+     ",",
+     ")",
+     ".",
+     "["
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     "(",
+     ",",
+     ")",
+     "=="
+    ],
+    "word10_add-k": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "\""
+    ],
+    "word10_backoff": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "in"
+    ],
+    "word3_add-k": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "\""
+    ],
+    "word3_backoff": [
+     "=",
+     ",",
+     "==",
+     ")",
+     "in"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 1226,
+   "context_sha256": "7faa33d8e13aa6de65fc7d9dd897df096f6bd9c614b0d1f66b28ca6143564839",
+   "file": "Textualize__rich/rich/constrain.py",
+   "predictions": {
+    "ast": [
+     "self",
+     ")",
+     "options",
+     "min",
+     "color"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "name",
+     "self",
+     "\"CI\"",
+     ")",
+     "\"GITHUB_EVENT_NAME\""
+    ],
+    "word10_add-k": [
+     "name",
+     "\"CI\"",
+     "\"GITHUB_EVENT_NAME\"",
+     "base_url",
+     "get_files_url"
+    ],
+    "word10_backoff": [
+     "name",
+     "base_url",
+     "v",
+     "get_files_url",
+     "\"CI\""
+    ],
+    "word3_add-k": [
+     "name",
+     "\"CI\"",
+     "\"GITHUB_EVENT_NAME\"",
+     "base_url",
+     "get_files_url"
+    ],
+    "word3_backoff": [
+     "name",
+     "self",
+     "base_url",
+     "v",
+     "get_files_url"
+    ]
+   },
+   "target": "console"
+  },
+  {
+   "context_len": 32,
+   "context_sha256": "55dc7a5663dee64ae5b110f968a5ffd7b9693fce3fe6924538b1ba1d717ba3e7",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     ".",
+     "import",
+     ",",
+     "as",
+     "("
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ".",
+     "\"",
+     "(",
+     "import",
+     ","
+    ],
+    "word10_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ".",
+     "import",
+     ",",
+     ")",
+     "("
+    ],
+    "word3_add-k": [
+     ".",
+     "import",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word3_backoff": [
+     ".",
+     "import",
+     ",",
+     ")",
+     "("
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 63,
+   "context_sha256": "aed0d8e1894468011ff0abc1744641ee68492eb6518d5b2234c24d98fe8d59e9",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     ".",
+     "import",
+     ",",
+     "as",
+     "("
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ".",
+     "\"",
+     "(",
+     "import",
+     ","
+    ],
+    "word10_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ".",
+     "import",
+     ",",
+     ")",
+     "("
+    ],
+    "word3_add-k": [
+     ".",
+     "import",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word3_backoff": [
+     ".",
+     "import",
+     ",",
+     ")",
+     "("
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 70,
+   "context_sha256": "31467c358fcc49b223c9c79fc8edf5f28b8d21ea3b072c4a4bc18991fe72d89a",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "import",
+     ".",
+     "(",
+     "=",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "import",
+     "(",
+     "\"",
+     ".",
+     ")"
+    ],
+    "word10_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "import",
+     ",",
+     ")",
+     "(",
+     "="
+    ],
+    "word3_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "import",
+     ",",
+     ")",
+     "(",
+     "="
+    ]
+   },
+   "target": "import"
+  },
+  {
+   "context_len": 84,
+   "context_sha256": "efc26d2487b2c4dec3f611dd4a624dc2f111e3c8a914db6329e1a434a20f7717",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "from",
+     "def",
+     "if",
+     "class",
+     "@"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "from",
+     "\"",
+     "def",
+     "\"\"",
+     "if"
+    ],
+    "word10_add-k": [
+     "from",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "from",
+     "def",
+     "if",
+     "assert",
+     "return"
+    ],
+    "word3_add-k": [
+     "from",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "from",
+     "def",
+     "if",
+     "assert",
+     "return"
+    ]
+   },
+   "target": "panel_group"
+  },
+  {
+   "context_len": 129,
+   "context_sha256": "8576e35f7a954267fe60c355cbcd8ed3ffc52e717d034bf8117fd8a53f601fed",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     ",",
+     "(",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ")",
+     ":",
+     ",",
+     "("
+    ],
+    "word10_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word10_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ],
+    "word3_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word3_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ]
+   },
+   "target": "="
+  },
+  {
+   "context_len": 130,
+   "context_sha256": "50b096f962d6b1c927cba6998a609afe2d0419137e93bcf865e805dc328c37f1",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "Group",
+     "False",
+     "rich",
+     "{"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "self",
+     "True",
+     "background_style",
+     "Group",
+     "f\""
+    ],
+    "word10_add-k": [
+     "self",
+     "background_style",
+     "f\"",
+     "style",
+     "\"bold\""
+    ],
+    "word10_backoff": [
+     "self",
+     "style",
+     "f\"",
+     "background_style",
+     "base_style"
+    ],
+    "word3_add-k": [
+     "self",
+     "style",
+     "\"green\"",
+     "(",
+     "Style"
+    ],
+    "word3_backoff": [
+     "self",
+     "style",
+     "(",
+     "\"green\"",
+     "Style"
+    ]
+   },
+   "target": "\"on blue\""
+  },
+  {
+   "context_len": 161,
+   "context_sha256": "d9f81012b0d21a9e3efed7f746e49068ce6849f724bcc9432a45ae03be36404a",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "Panel",
+     "style",
+     ")",
+     "rich",
+     "Group"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "Panel",
+     ")",
+     "0",
+     "style"
+    ],
+    "word10_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word10_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ]
+   },
+   "target": "style"
+  },
+  {
+   "context_len": 166,
+   "context_sha256": "f67da4c6f91af11466191f9a9ab9aefc6327056d2bb3a4a7a18f746420ec3dec",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     ",",
+     "(",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ")",
+     ":",
+     ",",
+     "("
+    ],
+    "word10_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word10_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ],
+    "word3_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word3_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ]
+   },
+   "target": "="
+  },
+  {
+   "context_len": 192,
+   "context_sha256": "5f835072f6220f4bde0160ce81faeb328d4f1d3fd1ce92aecd97f63fc10a91e3",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     "Panel",
+     ")",
+     "rich",
+     "style",
+     "print"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "\"[bold blue]A demonstration of progress with a current task and overall progress.\"",
+     "Panel",
+     "\"",
+     ")",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "\"[bold blue]A demonstration of progress with a current task and overall progress.\"",
+     "\"",
+     "\"\"",
+     "\":sparkle: All done! :sparkle:\"",
+     "\"ABCDEFGHIJKLM\""
+    ],
+    "word10_backoff": [
+     "\"[bold blue]A demonstration of progress with a current task and overall progress.\"",
+     "layout",
+     "overall_progress",
+     "make_syntax",
+     "\":sparkle: All done! :sparkle:\""
+    ],
+    "word3_add-k": [
+     "Align",
+     "\":sparkle: All done! :sparkle:\"",
+     "\"[bold blue]A demonstration of progress with a current task and overall progress.\"",
+     "grid",
+     "job_progress"
+    ],
+    "word3_backoff": [
+     "Align",
+     "layout",
+     "grid",
+     "job_progress",
+     "overall_progress"
+    ]
+   },
+   "target": "panel_group"
+  },
+  {
+   "context_len": 204,
+   "context_sha256": "07611f45a57e43a484ac4c2dd70af191aef3eae1d618f99d977a29d13ee8ce97",
+   "file": "Textualize__rich/examples/group.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ":",
+     ")",
+     "==",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ":",
+     ")",
+     "==",
+     "."
+    ],
+    "word10_add-k": [
+     ",",
+     ":",
+     ")",
+     "->",
+     "=="
+    ],
+    "word10_backoff": [
+     ",",
+     ":",
+     ")",
+     "->",
+     "=="
+    ],
+    "word3_add-k": [
+     ",",
+     ":",
+     ")",
+     "->",
+     "=="
+    ],
+    "word3_backoff": [
+     ",",
+     ":",
+     ")",
+     "->",
+     "=="
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 169,
+   "context_sha256": "1fb8a68d9fd0497ba90c5015b59e3ed2cf5c94740d52e7a0904257a5efaffa5b",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "rich",
+     "[",
+     "Console",
+     "layout",
+     "test_no_layout"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "self",
+     "rich",
+     "Layout",
+     "layout",
+     "["
+    ],
+    "word10_add-k": [
+     "self",
+     "Layout",
+     "layout",
+     "make_layout",
+     "\""
+    ],
+    "word10_backoff": [
+     "self",
+     "Layout",
+     "layout",
+     "make_layout",
+     "True"
+    ],
+    "word3_add-k": [
+     "self",
+     "Layout",
+     "layout",
+     "make_layout",
+     "\""
+    ],
+    "word3_backoff": [
+     "self",
+     "Layout",
+     "layout",
+     "make_layout",
+     "True"
+    ]
+   },
+   "target": "Layout"
+  },
+  {
+   "context_len": 431,
+   "context_sha256": "7e27ea7c4430a4866b22161d3e000ba015e2ec2b37752d2ece5d7e572ad81687",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ":",
+     ")",
+     "==",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "!=",
+     ",",
+     "\"",
+     ")",
+     ":"
+    ],
+    "word10_add-k": [
+     "!=",
+     "\"",
+     "\"\"",
+     "%",
+     "("
+    ],
+    "word10_backoff": [
+     ")",
+     ".",
+     ",",
+     ":",
+     "->"
+    ],
+    "word3_add-k": [
+     ")",
+     ".",
+     "!=",
+     "\"",
+     "\"\""
+    ],
+    "word3_backoff": [
+     ")",
+     ".",
+     ",",
+     ":",
+     "->"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 716,
+   "context_sha256": "980d0821b016a233f37bb2bfc94b771e068687be0ada2cd6f0175cee1822f610",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     ",",
+     "(",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ".",
+     "=",
+     ")",
+     "\"",
+     "("
+    ],
+    "word10_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ".",
+     ",",
+     ")",
+     "(",
+     "="
+    ],
+    "word3_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ".",
+     ",",
+     ")",
+     "(",
+     "="
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 846,
+   "context_sha256": "ee21a55b8e77ecf9b45c3e255bdf590882ebdee238dfa0b9ef827562194b4f30",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "layout",
+     "assert",
+     "if",
+     "return",
+     "repr"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "if",
+     "layout",
+     "return",
+     "assert",
+     "console"
+    ],
+    "word10_add-k": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word10_backoff": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word3_add-k": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word3_backoff": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ]
+   },
+   "target": "layout"
+  },
+  {
+   "context_len": 1021,
+   "context_sha256": "45a2d185e57520d81424d11eb82d8407f3d9a37c9c63ea995c5ed016b38fb0e2",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     ",",
+     "(",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     "=",
+     ")",
+     "(",
+     "."
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 1221,
+   "context_sha256": "9460bab6fe1b853ef4b5d5e75957840793aec792f87521108597ce2d82648457",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "name",
+     "layout",
+     "Layout",
+     "top"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "kdtree",
+     ")",
+     "repr",
+     "name",
+     "\""
+    ],
+    "word10_add-k": [
+     "kdtree",
+     "repr",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\""
+    ],
+    "word10_backoff": [
+     "repr",
+     "kdtree",
+     "other",
+     "layout",
+     "self"
+    ],
+    "word3_add-k": [
+     "other",
+     "layout",
+     "arr",
+     "element",
+     "k"
+    ],
+    "word3_backoff": [
+     "other",
+     "layout",
+     "self",
+     "arr",
+     "name"
+    ]
+   },
+   "target": "layout"
+  },
+  {
+   "context_len": 1255,
+   "context_sha256": "343951eb7940b0d8090846c843f91c7e9b4de0f021e760080360eb63ebc9e36e",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "(",
+     ".",
+     ":",
+     "=",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ".",
+     "(",
+     "\"",
+     ")",
+     "\"\""
+    ],
+    "word10_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ".",
+     ",",
+     ")",
+     "(",
+     "="
+    ],
+    "word3_add-k": [
+     ".",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ".",
+     ",",
+     ")",
+     "(",
+     "="
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 1430,
+   "context_sha256": "86940208abdc212a41c6984570c7033284087fa41cc08ec696d6fbfa8a36f744",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "beat",
+     "layout",
+     "pytest",
+     "Layout",
+     "top"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "beat",
+     "pytest",
+     "Live",
+     "layout",
+     "open"
+    ],
+    "word10_add-k": [
+     "beat",
+     "pytest",
+     "Live",
+     "open",
+     "progress"
+    ],
+    "word10_backoff": [
+     "beat",
+     "pytest",
+     "open",
+     "progress",
+     "Live"
+    ],
+    "word3_add-k": [
+     "beat",
+     "Live",
+     "open",
+     "progress",
+     "pytest"
+    ],
+    "word3_backoff": [
+     "beat",
+     "pytest",
+     "open",
+     "progress",
+     "Live"
+    ]
+   },
+   "target": "console"
+  },
+  {
+   "context_len": 2369,
+   "context_sha256": "3f624d25b44e2186d3b8ea1d2c1461c4f24a8ad1b0aa5747e4836f5bf0cab203",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "layout",
+     "name",
+     "Layout",
+     "result"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "Layout",
+     ")",
+     "\"",
+     "layout",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "Layout",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\"",
+     "\"B\""
+    ],
+    "word10_backoff": [
+     "Layout",
+     "self",
+     ")",
+     "0",
+     "color"
+    ],
+    "word3_add-k": [
+     "Layout",
+     "self",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\""
+    ],
+    "word3_backoff": [
+     "Layout",
+     "self",
+     ")",
+     "0",
+     "color"
+    ]
+   },
+   "target": "Layout"
+  },
+  {
+   "context_len": 3119,
+   "context_sha256": "27abb40cb790572658eb59139a47f0d30d6251b790265ba6425842a88848afe5",
+   "file": "Textualize__rich/tests/test_layout.py",
+   "predictions": {
+    "ast": [
+     "(",
+     ":",
+     "=",
+     ".",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     "(",
+     "\"",
+     ":",
+     ")"
+    ],
+    "word10_add-k": [
+     "=",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "=",
+     ",",
+     ")",
+     "(",
+     "."
+    ],
+    "word3_add-k": [
+     "=",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "=",
+     ",",
+     ")",
+     "(",
+     "."
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 4553,
+   "context_sha256": "6fe7c79f9c270f72880bc7f053ba8fef405fa7be21ff7b8e077151c0dafd6158",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     "EMOJI",
+     "}",
+     "Name",
+     "Generic",
+     "Comment"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "EMOJI",
+     "0",
+     "}",
+     "Name"
+    ],
+    "word10_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word10_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ]
+   },
+   "target": "\"macau_sar_china\""
+  },
+  {
+   "context_len": 9150,
+   "context_sha256": "0f420791af19c81b820dd7c12cec68ed092150e54dc0a6e625fb5ff5e0a979b8",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "]",
+     "}"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "]"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 17836,
+   "context_sha256": "8e2490bc02aa0c7bf18091a94133a72da4f253425adf65dc823c330a56408f7c",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "]",
+     "}"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "]"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 22033,
+   "context_sha256": "7bfb09340769e9f4c58ada86f3ff545d0a80e5e083ab8a7b027d6bcc8f9b4335",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     "EMOJI",
+     "}",
+     "Name",
+     "Generic",
+     "Comment"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "EMOJI",
+     "0",
+     "}",
+     "Name"
+    ],
+    "word10_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word10_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ]
+   },
+   "target": "\"elf\""
+  },
+  {
+   "context_len": 30015,
+   "context_sha256": "786f947682f8785c11aa6ef6945622d5fe2da528c9a5a5f041aaf09e1fafb534",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     "EMOJI",
+     "}",
+     "Name",
+     "Generic",
+     "Comment"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "EMOJI",
+     "0",
+     "}",
+     "Name"
+    ],
+    "word10_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word10_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ]
+   },
+   "target": "\"ice\""
+  },
+  {
+   "context_len": 69578,
+   "context_sha256": "a35bf877a44ea54ece4531b250de66911f0b24d43e4d174583e97b9f0d420a41",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     ",",
+     "}",
+     "+",
+     ")",
+     ":"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "}",
+     "(",
+     ":"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 104289,
+   "context_sha256": "4dd105a7acdfd53c925f0b50f1f263f43552aba0e91ab7042915c0bfd020f3e7",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "]",
+     "}"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "]"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 104783,
+   "context_sha256": "bef7235646584bfd7c582f2e147e5d6540d73311d9e14e5c54dc464e5aca21ac",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     "EMOJI",
+     "(",
+     "Style",
+     "[",
+     "None"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "Style",
+     "EMOJI",
+     "(",
+     "int",
+     "["
+    ],
+    "word10_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word10_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ]
+   },
+   "target": "\"\ud83e\udd15\""
+  },
+  {
+   "context_len": 109596,
+   "context_sha256": "b1c868f994ed8104c8eeaca36bc3633532d980b167c1f85ab4ded5636c9545f0",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     "EMOJI",
+     "(",
+     "Style",
+     "[",
+     "None"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "Style",
+     "EMOJI",
+     "(",
+     "int",
+     "["
+    ],
+    "word10_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word10_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ]
+   },
+   "target": "\"\ud83c\uddf1\ud83c\uddf9\""
+  },
+  {
+   "context_len": 122096,
+   "context_sha256": "899cb2d5dd973d37f8a7138a523aeba92aa85ea2ce8958da886c6c4b856255c0",
+   "file": "Textualize__rich/rich/_emoji_codes.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "]",
+     "}"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "]"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 17,
+   "context_sha256": "76ed48f209b5c9c3ca7ca03b2f1850fa33ede7efe21d2cfc91e14ccb722df2c9",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "Console",
+     "Table",
+     "Iterable",
+     "Text",
+     "ABC"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "box",
+     "Console",
+     "cells",
+     "Table",
+     "print"
+    ],
+    "word10_add-k": [
+     "box",
+     "cells",
+     "print",
+     "\"",
+     "\"\""
+    ],
+    "word10_backoff": [
+     "box",
+     "print",
+     "cells",
+     "Console",
+     "doctest"
+    ],
+    "word3_add-k": [
+     "box",
+     "cells",
+     "print",
+     "\"",
+     "\"\""
+    ],
+    "word3_backoff": [
+     "box",
+     "print",
+     "cells",
+     "Console",
+     "doctest"
+    ]
+   },
+   "target": "print"
+  },
+  {
+   "context_len": 41,
+   "context_sha256": "11dee46cdce7413e92b9c602c5a2be4f15ed7bfaeb3f267532767c4f12de97ab",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "import",
+     ".",
+     "(",
+     "=",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "import",
+     "(",
+     "\"",
+     ".",
+     ")"
+    ],
+    "word10_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "import",
+     ")",
+     ",",
+     "=",
+     ":"
+    ],
+    "word3_add-k": [
+     ")",
+     ",",
+     "import",
+     "\"",
+     "\"\""
+    ],
+    "word3_backoff": [
+     ")",
+     ",",
+     "import",
+     "=",
+     ":"
+    ]
+   },
+   "target": "import"
+  },
+  {
+   "context_len": 62,
+   "context_sha256": "fb3448b17bee4099808968fbc7d8c3c62ce50963e9789baee21e240343ef1285",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ".",
+     "(",
+     "[",
+     ":"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     "=",
+     ")",
+     ".",
+     "("
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": "="
+  },
+  {
+   "context_len": 72,
+   "context_sha256": "9534c5b96e402f3dbfbb24d64afc6aaa8b30c5078cea0963cec3f9c31b9ecc60",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "Padding",
+     "rich",
+     "test",
+     "print"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "segments",
+     ")",
+     "\"",
+     "Padding",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "segments",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\"",
+     "\"B\""
+    ],
+    "word10_backoff": [
+     "segments",
+     ")",
+     "self",
+     "0",
+     "color"
+    ],
+    "word3_add-k": [
+     "segments",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\"",
+     "\"B\""
+    ],
+    "word3_backoff": [
+     "segments",
+     ")",
+     "self",
+     "0",
+     "color"
+    ]
+   },
+   "target": "\"Hello\""
+  },
+  {
+   "context_len": 82,
+   "context_sha256": "7876eafc466413a64e58a4a23e8c253ec0341a3b9f4046a6890888c134e01ab8",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "Padding",
+     "rich",
+     "test",
+     "print",
+     "chroma"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "0",
+     "Padding",
+     "1",
+     "rich",
+     "FM"
+    ],
+    "word10_add-k": [
+     "0",
+     "1",
+     "FM",
+     "\"\ud83d\udca9\"",
+     "152"
+    ],
+    "word10_backoff": [
+     "0",
+     "1",
+     "FM",
+     "255",
+     "\"\ud83d\udca9\""
+    ],
+    "word3_add-k": [
+     "0",
+     "1",
+     "FM",
+     "\"\ud83d\udca9\"",
+     "152"
+    ],
+    "word3_backoff": [
+     "0",
+     "1",
+     "FM",
+     "255",
+     "\"\ud83d\udca9\""
+    ]
+   },
+   "target": "2"
+  },
+  {
+   "context_len": 83,
+   "context_sha256": "7ae7c5c523857ad605def2cf5659a62ae729861124bba7762de2d02fd61ed507",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "-",
+     "+",
+     "*",
+     ",",
+     ")"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     "-",
+     "+",
+     "\"",
+     "*"
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "*",
+     "+",
+     "]"
+    ],
+    "word3_add-k": [
+     ")",
+     "*",
+     ",",
+     "+",
+     "\""
+    ],
+    "word3_backoff": [
+     ")",
+     "*",
+     ",",
+     "+",
+     "]"
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 86,
+   "context_sha256": "d0d536b87bd10030ceae7e612cd5de26eae34bb377a36b74a29e58dc179fe346",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "]",
+     ",",
+     ")",
+     "\"",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "]",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "]",
+     ",",
+     ")",
+     "*",
+     ":"
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "*",
+     "]",
+     "\""
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "]",
+     "*",
+     ":"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 95,
+   "context_sha256": "12398b3e4248b9da0586d71ca6f3020b91b9213dc4bc354ce10a3eda18167938",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "Padding",
+     "False",
+     "{",
+     "io"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "self",
+     "True",
+     "background_style",
+     "Padding",
+     "\""
+    ],
+    "word10_add-k": [
+     "self",
+     "background_style",
+     "\"",
+     "\"\"",
+     "\"blue\""
+    ],
+    "word10_backoff": [
+     "self",
+     "background_style",
+     "style",
+     "f\"",
+     "base_style"
+    ],
+    "word3_add-k": [
+     "self",
+     "style",
+     "\"green\"",
+     "(",
+     "Style"
+    ],
+    "word3_backoff": [
+     "self",
+     "style",
+     "(",
+     "\"green\"",
+     "Style"
+    ]
+   },
+   "target": "\"on blue\""
+  },
+  {
+   "context_len": 113,
+   "context_sha256": "80050e64899a1b64e3002466fe2ff56663bcb732102910259baccd08fc4c692b",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "Padding",
+     "False",
+     "{",
+     "io"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "True",
+     "False",
+     "Padding",
+     "\"",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "True",
+     "False",
+     "\"",
+     "\"\"",
+     "\"blue\""
+    ],
+    "word10_backoff": [
+     "True",
+     "False",
+     "[",
+     "self",
+     "0"
+    ],
+    "word3_add-k": [
+     "True",
+     "False",
+     "\"",
+     "\"\"",
+     "\"blue\""
+    ],
+    "word3_backoff": [
+     "True",
+     "False",
+     "[",
+     "self",
+     "0"
+    ]
+   },
+   "target": "False"
+  },
+  {
+   "context_len": 125,
+   "context_sha256": "0653d90af4365e6f187e4b27179f239c0d57bd7a6a6ab8f85784da79851f1f06",
+   "file": "Textualize__rich/examples/padding.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "=",
+     ".",
+     "[",
+     ":"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "print_array",
+     "=",
+     ".",
+     "printable"
+    ],
+    "word10_add-k": [
+     "(",
+     "print_array",
+     "printable",
+     "\"",
+     "\"\""
+    ],
+    "word10_backoff": [
+     "(",
+     "print_array",
+     ",",
+     ")",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     "print_array",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word3_backoff": [
+     "(",
+     "print_array",
+     ",",
+     ")",
+     "="
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 314,
+   "context_sha256": "d9deefd7877012e3fa332af2f1d9a9c3b056637135deadbc4ab314d137d68b70",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "]",
+     "{",
+     "[",
+     "box"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "\"",
+     "]",
+     "\" \"",
+     "{"
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\" \"",
+     "\"\"",
+     "\"4.1.0\""
+    ],
+    "word10_backoff": [
+     "(",
+     "]",
+     "[",
+     ")",
+     "Name"
+    ],
+    "word3_add-k": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ],
+    "word3_backoff": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 900,
+   "context_sha256": "645b476d2e1d1f9472dc06218a307714e064c835ad01f2e16264f4879ba800ce",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "\"",
+     "\"\"",
+     "*"
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 3725,
+   "context_sha256": "de524b1331ba07b1af12018a34008223e027be938ec50a128dbbdb34f96f8008",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "\"",
+     "\"\"",
+     "*"
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 5942,
+   "context_sha256": "268993de78b1851509c9d8dfe8b409700368159336e24c275c7afe081f5e0bd8",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     "CellTable",
+     "cell_table",
+     "rich",
+     "(",
+     "chroma"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "43443",
+     "CellTable",
+     "\"",
+     "cell_table",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "43443",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\"",
+     "\"B\""
+    ],
+    "word10_backoff": [
+     "43443",
+     "0",
+     "1155",
+     "1425",
+     "1471"
+    ],
+    "word3_add-k": [
+     "0",
+     "1",
+     "FM",
+     "\"\ud83d\udca9\"",
+     "152"
+    ],
+    "word3_backoff": [
+     "0",
+     "1",
+     "FM",
+     "255",
+     "\"\ud83d\udca9\""
+    ]
+   },
+   "target": "43443"
+  },
+  {
+   "context_len": 7091,
+   "context_sha256": "04440015edd3882c3cc8d3dc170f95bcf4caf03c4a948e297a9f24af3bf697f4",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     ",",
+     "\"",
+     "*",
+     "\"\""
+    ],
+    "word10_add-k": [
+     ")",
+     "\"",
+     "\"\"",
+     "(",
+     "*"
+    ],
+    "word10_backoff": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "or"
+    ],
+    "word3_add-k": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "\""
+    ],
+    "word3_backoff": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "or"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 7253,
+   "context_sha256": "61d6c0703f0609fa966ada2468ad5875aa544bfcd64367721883df08114fce3b",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "*"
+    ],
+    "word10_add-k": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "\""
+    ],
+    "word10_backoff": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "or"
+    ],
+    "word3_add-k": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "\""
+    ],
+    "word3_backoff": [
+     ")",
+     ",",
+     "]",
+     ":",
+     "or"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 8490,
+   "context_sha256": "fb7f27c58f7ec2c2d51f8ccb62e21b766e3880144b392e41d3a7016779f6e050",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     "[",
+     ")",
+     "(",
+     "-",
+     "CellTable"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "[",
+     ")",
+     "0",
+     "2"
+    ],
+    "word10_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word10_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_add-k": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ],
+    "word3_backoff": [
+     "(",
+     "0",
+     "2",
+     ")",
+     "1"
+    ]
+   },
+   "target": "121519"
+  },
+  {
+   "context_len": 8670,
+   "context_sha256": "e2a42ab4b6d0ba8bf5d7d2dff0c6058fde94c5363c508648cd9ec92e45819ea5",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "(",
+     "]",
+     ":"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 9815,
+   "context_sha256": "ca2914b74e51f2b61bdf3cbae347d4ded90d05cba8b676cd0306ba8ab84e7218",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "]",
+     "{",
+     "[",
+     "box"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     ")",
+     "]",
+     "title",
+     "{"
+    ],
+    "word10_add-k": [
+     "(",
+     ")",
+     "title",
+     "\"",
+     "\" \""
+    ],
+    "word10_backoff": [
+     "(",
+     ")",
+     "title",
+     "Layout",
+     "thread_count"
+    ],
+    "word3_add-k": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ],
+    "word3_backoff": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 9903,
+   "context_sha256": "d85d1f36c7dd7edcb1079f04b267bd6a0f8eada914a6fbf654c72783dfdca158",
+   "file": "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+   "predictions": {
+    "ast": [
+     "CellTable",
+     "cell_table",
+     "rich",
+     "(",
+     "chroma"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "11931",
+     "CellTable",
+     "12032",
+     "cell_table",
+     "12272"
+    ],
+    "word10_add-k": [
+     "11931",
+     "12032",
+     "12272",
+     "12288",
+     "12330"
+    ],
+    "word10_backoff": [
+     "11931",
+     "12032",
+     "12272",
+     "12288",
+     "12330"
+    ],
+    "word3_add-k": [
+     "0",
+     "1",
+     "FM",
+     "\"\ud83d\udca9\"",
+     "152"
+    ],
+    "word3_backoff": [
+     "0",
+     "1",
+     "FM",
+     "255",
+     "\"\ud83d\udca9\""
+    ]
+   },
+   "target": "131072"
+  },
+  {
+   "context_len": 772,
+   "context_sha256": "6ff8c1748934a89543cc0f98775d0d4985cd9d6a01fc61d5049ae14cf88808db",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "self",
+     "rich",
+     "CaptureError",
+     "os"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     "self",
+     "0",
+     "rich",
+     "color"
+    ],
+    "word10_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word10_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 2450,
+   "context_sha256": "a37af02809089f146fe7713598d330c35c030b58e9f5b2e59b6e2137eddbe373",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "]",
+     ":",
+     "*"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "\"",
+     "\"\"",
+     "*"
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 3082,
+   "context_sha256": "010092933c08c16f367e5f067a867839f0e25865c8a1b262514679df0f1ec6ed",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "False",
+     "options",
+     "io",
+     "{"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "\"utf-8\"",
+     "True",
+     "\"",
+     "False",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "\"utf-8\"",
+     "\"",
+     "\"\"",
+     "\"blue\"",
+     "\"bright_blue\""
+    ],
+    "word10_backoff": [
+     "\"utf-8\"",
+     "encoding",
+     "True",
+     "[",
+     "self"
+    ],
+    "word3_add-k": [
+     "\"utf-8\"",
+     "encoding",
+     "\"",
+     "\"\"",
+     "\"blue\""
+    ],
+    "word3_backoff": [
+     "\"utf-8\"",
+     "encoding",
+     "True",
+     "[",
+     "self"
+    ]
+   },
+   "target": "\"utf-8\""
+  },
+  {
+   "context_len": 6056,
+   "context_sha256": "c382abf70d03983afa8034694d8f5aa558ab8a52b5642604aecb6ec92875d44e",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "==",
+     ".",
+     ":",
+     "="
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "\"",
+     "==",
+     ")",
+     "."
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word10_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word3_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 7859,
+   "context_sha256": "b4a4157c0170ce04938fded3ba94704992bd62c6c918ed6329af4e6048bc3d0a",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ".",
+     "(",
+     ":",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ".",
+     "=",
+     "(",
+     "\"",
+     ","
+    ],
+    "word10_add-k": [
+     ".",
+     "=",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word10_backoff": [
+     ".",
+     "=",
+     "import",
+     ",",
+     ":"
+    ],
+    "word3_add-k": [
+     ".",
+     "=",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word3_backoff": [
+     ".",
+     "=",
+     "import",
+     ",",
+     ":"
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 8314,
+   "context_sha256": "47d933ed70b185d9beb5622263277a2b3497084a26c16432eb7844b61c270d90",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "=",
+     ".",
+     ":",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "\"",
+     "=",
+     ".",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word10_backoff": [
+     "(",
+     "print_array",
+     ",",
+     ")",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     "print_array",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word3_backoff": [
+     "(",
+     "print_array",
+     ",",
+     ")",
+     "="
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 8500,
+   "context_sha256": "61652752a8617620d0a9083e7fb55aed5d8e3236acf8ba4ce62d046d052af887",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     ":",
+     ",",
+     ")",
+     "=",
+     "or"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ":",
+     ",",
+     "\"",
+     ")",
+     "("
+    ],
+    "word10_add-k": [
+     ":",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ":",
+     ",",
+     ")",
+     "=",
+     "or"
+    ],
+    "word3_add-k": [
+     ":",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ":",
+     ",",
+     ")",
+     "=",
+     "or"
+    ]
+   },
+   "target": ":"
+  },
+  {
+   "context_len": 26463,
+   "context_sha256": "986023c17d137ca87f62e4f324447d06a739b1328fccdab47078f145edb17d65",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "with",
+     "return",
+     "console",
+     "for",
+     "def"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "if",
+     "with",
+     "return",
+     "console",
+     "def"
+    ],
+    "word10_add-k": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word10_backoff": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word3_add-k": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ],
+    "word3_backoff": [
+     "if",
+     "return",
+     "def",
+     "console",
+     "assert"
+    ]
+   },
+   "target": "expected"
+  },
+  {
+   "context_len": 38096,
+   "context_sha256": "6ce215c06d0e5c42c6ff693e443f4bdf20fa7acf206f2ac44a481c28c48b0efe",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "console",
+     "file",
+     "repr",
+     "width"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "theme",
+     ")",
+     "\"",
+     "console",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "theme",
+     "\"",
+     "\"\"",
+     "\"ABCDEFGHIJKLM\"",
+     "\"B\""
+    ],
+    "word10_backoff": [
+     "theme",
+     "file",
+     ")",
+     "width",
+     "height"
+    ],
+    "word3_add-k": [
+     "width",
+     "file",
+     ")",
+     "_environ",
+     "force_jupyter"
+    ],
+    "word3_backoff": [
+     "width",
+     "file",
+     ")",
+     "_environ",
+     "height"
+    ]
+   },
+   "target": "file"
+  },
+  {
+   "context_len": 39476,
+   "context_sha256": "c39f6120c0300aff5bb14ff53167ecabae385f9950417f7e34db1cf3a1a2dba7",
+   "file": "Textualize__rich/tests/test_console.py",
+   "predictions": {
+    "ast": [
+     "print",
+     "file",
+     "StringIO",
+     "getvalue",
+     "called_isatty"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "file",
+     "print",
+     "height",
+     "width",
+     "StringIO"
+    ],
+    "word10_add-k": [
+     "file",
+     "height",
+     "width",
+     "color_system",
+     "\""
+    ],
+    "word10_backoff": [
+     "file",
+     "width",
+     "height",
+     "color_system",
+     "rule"
+    ],
+    "word3_add-k": [
+     "rule",
+     "print",
+     "file",
+     "log",
+     "width"
+    ],
+    "word3_backoff": [
+     "rule",
+     "print",
+     "file",
+     "log",
+     "width"
+    ]
+   },
+   "target": "file"
+  },
+  {
+   "context_len": 69,
+   "context_sha256": "dddb309c980cd4766bb3ad6181f4f14d9494a1e144fb7bdf32e7c3b70673c42c",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "import",
+     "from",
+     "def",
+     "os",
+     "doctest"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "import",
+     "\"",
+     "from",
+     "\"\"",
+     "def"
+    ],
+    "word10_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "import",
+     "def",
+     "if",
+     "from",
+     "assert"
+    ],
+    "word3_add-k": [
+     "import",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "import",
+     "def",
+     "if",
+     "from",
+     "assert"
+    ]
+   },
+   "target": "from"
+  },
+  {
+   "context_len": 390,
+   "context_sha256": "09f46185febe055f3c34ed5973042db0320791dfbdb1848cc685eb5be6059082",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "[",
+     "=",
+     ".",
+     "(",
+     "+"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "[",
+     "\"",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_add-k": [
+     "[",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "[",
+     ",",
+     ")",
+     "(",
+     "="
+    ],
+    "word3_add-k": [
+     "[",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "[",
+     ",",
+     ")",
+     "(",
+     "="
+    ]
+   },
+   "target": "["
+  },
+  {
+   "context_len": 1556,
+   "context_sha256": "d18a5e7de2c5aed532a0aa50d6aeeef9d59e3e39700939a1eb84d396de6ead86",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "->",
+     ":",
+     ",",
+     ")",
+     "=="
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "->",
+     "!=",
+     ":",
+     ",",
+     ")"
+    ],
+    "word10_add-k": [
+     "->",
+     "!=",
+     "\"",
+     "\"\"",
+     "%"
+    ],
+    "word10_backoff": [
+     "->",
+     ",",
+     ")",
+     "]",
+     "="
+    ],
+    "word3_add-k": [
+     "->",
+     ",",
+     ")",
+     "=",
+     "]"
+    ],
+    "word3_backoff": [
+     "->",
+     ",",
+     ")",
+     "]",
+     "="
+    ]
+   },
+   "target": "->"
+  },
+  {
+   "context_len": 2370,
+   "context_sha256": "d862c29175a15139d0cdd8b3764152932ac172fa492796ac117aacd3c0f3a0dc",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "end",
+     "sep",
+     ")",
+     "file",
+     "flush"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "name",
+     "end",
+     "\"",
+     "sep",
+     ")"
+    ],
+    "word10_add-k": [
+     "name",
+     "\"",
+     "\" \"",
+     "\"\"",
+     "\"4.1.0\""
+    ],
+    "word10_backoff": [
+     "name",
+     "key",
+     "theme",
+     "(",
+     "0"
+    ],
+    "word3_add-k": [
+     "key",
+     "name",
+     "theme",
+     "\"",
+     "\" \""
+    ],
+    "word3_backoff": [
+     "key",
+     "name",
+     "theme",
+     "(",
+     "0"
+    ]
+   },
+   "target": "data"
+  },
+  {
+   "context_len": 2598,
+   "context_sha256": "4d8b760c8b23947f0ac9b3ef505ee2e9e64a3eafc37201b6ec0467ea5312aa39",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     ")",
+     ",",
+     "[",
+     ".",
+     "("
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "[",
+     ")",
+     ",",
+     "\"",
+     "("
+    ],
+    "word10_add-k": [
+     "[",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "[",
+     ",",
+     ")",
+     "(",
+     "="
+    ],
+    "word3_add-k": [
+     "[",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     "[",
+     ",",
+     ")",
+     "(",
+     "="
+    ]
+   },
+   "target": "["
+  },
+  {
+   "context_len": 3911,
+   "context_sha256": "b9442187fe6c7378970f9635e734fe2b8e225b5ce8ecd226cf34a4ae4a03dd17",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     ".",
+     ",",
+     ")",
+     "(",
+     "["
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ".",
+     ")",
+     "(",
+     "="
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 3977,
+   "context_sha256": "795f1a671828249c079aa2c771bda8a638593412adb94e29a4e47d99b39d1301",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "str",
+     "int",
+     "Any",
+     "Callable",
+     "bool"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "str",
+     "int",
+     "Tuple",
+     "Any",
+     "Set"
+    ],
+    "word10_add-k": [
+     "str",
+     "int",
+     "Tuple",
+     "Set",
+     "Union"
+    ],
+    "word10_backoff": [
+     "str",
+     "int",
+     "Tuple",
+     "Union",
+     "Set"
+    ],
+    "word3_add-k": [
+     "int",
+     "str",
+     "Tuple",
+     "Lexer",
+     "Set"
+    ],
+    "word3_backoff": [
+     "int",
+     "str",
+     "Tuple",
+     "Lexer",
+     "Union"
+    ]
+   },
+   "target": "\"Console\""
+  },
+  {
+   "context_len": 4039,
+   "context_sha256": "e799ae3fb292b3d618234893a5b361e3b18e9ae6c889bd1a680c32012fe07de0",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "Optional",
+     "bool",
+     "str",
+     "int",
+     "Any"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "Optional",
+     "Style",
+     "int",
+     "str",
+     "bool"
+    ],
+    "word10_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word10_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_add-k": [
+     "Style",
+     "int",
+     "str",
+     "(",
+     "Optional"
+    ],
+    "word3_backoff": [
+     "int",
+     "Style",
+     "str",
+     "(",
+     "Optional"
+    ]
+   },
+   "target": "bool"
+  },
+  {
+   "context_len": 4128,
+   "context_sha256": "0ad3920541e000501299ef0097859ac85af59455b3614d275ee02cebb76c5572",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "(",
+     "\"",
+     "\"\""
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 6041,
+   "context_sha256": "f778743de5e06bc331c48c2b01d5a18400d345537bfa1f598a7e0f1bd277c139",
+   "file": "Textualize__rich/rich/__init__.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "print_json",
+     "=",
+     "[",
+     ":"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "printable",
+     "print_json",
+     "\"",
+     ")"
+    ],
+    "word10_add-k": [
+     "(",
+     "printable",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word10_backoff": [
+     "(",
+     "printable",
+     ",",
+     ")",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     "printable",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word3_backoff": [
+     "(",
+     "printable",
+     ",",
+     ")",
+     "="
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 187,
+   "context_sha256": "d1771d0a10c84d05b93af58a58c7206371b8f9c1637a8e4d58de798182c19bc0",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "rich",
+     "pytest",
+     "property",
+     "abstractmethod",
+     "Segment"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "pytest",
+     "rich",
+     "property",
+     "abstractmethod",
+     "classmethod"
+    ],
+    "word10_add-k": [
+     "pytest",
+     "property",
+     "abstractmethod",
+     "classmethod",
+     "contextmanager"
+    ],
+    "word10_backoff": [
+     "pytest",
+     "property",
+     "abstractmethod",
+     "classmethod",
+     "contextmanager"
+    ],
+    "word3_add-k": [
+     "pytest",
+     "property",
+     "abstractmethod",
+     "classmethod",
+     "contextmanager"
+    ],
+    "word3_backoff": [
+     "pytest",
+     "property",
+     "abstractmethod",
+     "classmethod",
+     "contextmanager"
+    ]
+   },
+   "target": "pytest"
+  },
+  {
+   "context_len": 288,
+   "context_sha256": "587fd93e6bcd1d0e9a5c7c4545ef9a4ddf30b664d5abb3000c28953a22146345",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "[",
+     ":",
+     ".",
+     "|"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     ",",
+     ")",
+     "[",
+     ":"
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 337,
+   "context_sha256": "ff1a517676395d7702fdeaa8a81a65c9d3bef6c27a860ebe46b6bf0f3f44653b",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "==",
+     ".",
+     ":",
+     "="
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     "(",
+     "\"",
+     "==",
+     "."
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "or"
+    ],
+    "word3_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word3_backoff": [
+     ",",
+     ":",
+     ")",
+     "(",
+     "or"
+    ]
+   },
+   "target": "=="
+  },
+  {
+   "context_len": 807,
+   "context_sha256": "084da16c61ca670306100a1292926ffdbb919871ccd9596d00a0fc82e9f07ffd",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "_shape",
+     "position_cursor",
+     "renderable",
+     "restore_cursor",
+     "set_renderable"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "append",
+     "_shape",
+     "StringIO",
+     "position_cursor",
+     "rule"
+    ],
+    "word10_add-k": [
+     "append",
+     "StringIO",
+     "rule",
+     "getvalue",
+     "console"
+    ],
+    "word10_backoff": [
+     "append",
+     "StringIO",
+     "rule",
+     "getvalue",
+     "console"
+    ],
+    "word3_add-k": [
+     "append",
+     "StringIO",
+     "rule",
+     "getvalue",
+     "console"
+    ],
+    "word3_backoff": [
+     "append",
+     "StringIO",
+     "rule",
+     "getvalue",
+     "console"
+    ]
+   },
+   "target": "restore_cursor"
+  },
+  {
+   "context_len": 972,
+   "context_sha256": "117f44cb379191310fc23a111b84301a6d9cf8720b028019733aa32192a94a74",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "live_render",
+     ")",
+     "ConsoleOptions",
+     "ConsoleDimensions",
+     "str"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "live_render",
+     "\"",
+     ")",
+     "\" \""
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\" \"",
+     "\"\"",
+     "\"4.1.0\""
+    ],
+    "word10_backoff": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ],
+    "word3_add-k": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ],
+    "word3_backoff": [
+     "(",
+     "]",
+     ")",
+     "Name",
+     "Generic"
+    ]
+   },
+   "target": "max_height"
+  },
+  {
+   "context_len": 983,
+   "context_sha256": "bb9e62b60996c6d54676ce438c2d685dc9a1dd32933689bacef43820e55c2576",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "live_render",
+     "False",
+     "ConsoleOptions",
+     "{"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "True",
+     "[",
+     "False",
+     "self",
+     "live_render"
+    ],
+    "word10_add-k": [
+     "True",
+     "[",
+     "self",
+     "0",
+     "Console"
+    ],
+    "word10_backoff": [
+     "True",
+     "[",
+     "self",
+     "0",
+     "Console"
+    ],
+    "word3_add-k": [
+     "True",
+     "[",
+     "self",
+     "0",
+     "Console"
+    ],
+    "word3_backoff": [
+     "True",
+     "[",
+     "self",
+     "0",
+     "Console"
+    ]
+   },
+   "target": "25"
+  },
+  {
+   "context_len": 1167,
+   "context_sha256": "73858c253476ed51a1274930ca35969afbf3d8bba8373cad3f42ddc757ecfd45",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "(",
+     ".",
+     "or",
+     "[",
+     "=="
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "\"",
+     ".",
+     "\"\"",
+     ")"
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word10_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word3_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 1175,
+   "context_sha256": "7c0b42f369e2cc6e6d2201c94a5af5740d0b808ab515a6611347470d63b3cdcb",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     "ConsoleDimensions",
+     ",",
+     "("
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "=",
+     ")",
+     ",",
+     "ConsoleError"
+    ],
+    "word10_add-k": [
+     "(",
+     ",",
+     ")",
+     "ConsoleError",
+     "ConsoleOptions"
+    ],
+    "word10_backoff": [
+     "(",
+     ",",
+     ")",
+     "ConsoleError",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     ",",
+     ")",
+     "ConsoleError",
+     "ConsoleOptions"
+    ],
+    "word3_backoff": [
+     "(",
+     ",",
+     ")",
+     "ConsoleError",
+     "="
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 1368,
+   "context_sha256": "a0b34412db65cdb10fac5d135880a4ede48e240f84569e1e350dbf8ae83d379c",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     ")",
+     "live_render",
+     "Console",
+     "rich_console",
+     "ConsoleDimensions"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ")",
+     "self",
+     "live_render",
+     "color",
+     "0"
+    ],
+    "word10_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word10_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_add-k": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ],
+    "word3_backoff": [
+     ")",
+     "self",
+     "0",
+     "color",
+     "1"
+    ]
+   },
+   "target": "\"my string\""
+  },
+  {
+   "context_len": 1387,
+   "context_sha256": "1d24e6697b2211abc6a508e138f3016a682948a823e17210c61692af2bb0c3da",
+   "file": "Textualize__rich/tests/test_live_render.py",
+   "predictions": {
+    "ast": [
+     "__rich_console__",
+     "style",
+     "restore_cursor",
+     "_shape",
+     "position_cursor"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "null",
+     "__rich_console__",
+     "\"",
+     "style",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "null",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     "null",
+     "parse",
+     "chain",
+     "append",
+     "StringIO"
+    ],
+    "word3_add-k": [
+     "parse",
+     "null",
+     "chain",
+     "\"",
+     "\"\""
+    ],
+    "word3_backoff": [
+     "parse",
+     "null",
+     "chain",
+     "append",
+     "StringIO"
+    ]
+   },
+   "target": "parse"
+  },
+  {
+   "context_len": 87,
+   "context_sha256": "6d18aa581e07fd2c423d14f01ec3e07386ea04f026c84218fa8a25513df8c8d9",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "console",
+     "kd_tree",
+     "cells",
+     "progress",
+     "table"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "live",
+     "console",
+     "file_proxy",
+     "kd_tree",
+     "prompt"
+    ],
+    "word10_add-k": [
+     "live",
+     "file_proxy",
+     "prompt",
+     "rule",
+     "style"
+    ],
+    "word10_backoff": [
+     "live",
+     "rule",
+     "style",
+     "file_proxy",
+     "prompt"
+    ],
+    "word3_add-k": [
+     "console",
+     "cells",
+     "progress",
+     "table",
+     "live"
+    ],
+    "word3_backoff": [
+     "console",
+     "table",
+     "cells",
+     "progress",
+     "live"
+    ]
+   },
+   "target": "table"
+  },
+  {
+   "context_len": 235,
+   "context_sha256": "3982117f33c744f23890a6bd42d2c33172a3e5c5477dc3fe0799be27a90ddc9f",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     ")",
+     ",",
+     "*",
+     ":",
+     "]"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "(",
+     ":",
+     "="
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 242,
+   "context_sha256": "ed460ccfc769583a2ee762fa2a65849418acac645f9e7bd3a30cc4283af98a22",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ")",
+     ",",
+     "(",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ")",
+     ":",
+     ",",
+     "("
+    ],
+    "word10_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word10_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ],
+    "word3_add-k": [
+     "=",
+     ":",
+     ")",
+     ",",
+     "style_before"
+    ],
+    "word3_backoff": [
+     "=",
+     ":",
+     ",",
+     ")",
+     "import"
+    ]
+   },
+   "target": "="
+  },
+  {
+   "context_len": 370,
+   "context_sha256": "a11cb0983681cb55cb8312fdeb2852a559f270d703ba51ffb57ea4729c3653cb",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "True",
+     "False",
+     "Table",
+     "Console",
+     "{"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "self",
+     "True",
+     "background_style",
+     "False",
+     "style"
+    ],
+    "word10_add-k": [
+     "self",
+     "background_style",
+     "f\"",
+     "style",
+     "\"bold\""
+    ],
+    "word10_backoff": [
+     "self",
+     "style",
+     "f\"",
+     "background_style",
+     "base_style"
+    ],
+    "word3_add-k": [
+     "self",
+     "style",
+     "\"green\"",
+     "(",
+     "Style"
+    ],
+    "word3_backoff": [
+     "self",
+     "style",
+     "(",
+     "\"green\"",
+     "Style"
+    ]
+   },
+   "target": "\"green\""
+  },
+  {
+   "context_len": 377,
+   "context_sha256": "2368c2bddea6d7a4496af52b0472dc27202349507222183ea5773e9e08ae614c",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     ")",
+     ",",
+     "if",
+     "+",
+     ":"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "\"",
+     "+",
+     "\"\""
+    ],
+    "word10_add-k": [
+     ",",
+     "\"",
+     "\"\"",
+     "(",
+     ")"
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "\"",
+     "\"\"",
+     "("
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ")"
+  },
+  {
+   "context_len": 448,
+   "context_sha256": "3cf766d92fedd7325113fee3366c6c3ffa3b15dbc864eb1e4c7b374bcc3c5f4d",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     ")",
+     ",",
+     "*",
+     ":",
+     "]"
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     ",",
+     ")",
+     "(",
+     ":",
+     "="
+    ],
+    "word10_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word10_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ],
+    "word3_backoff": [
+     ",",
+     ")",
+     "(",
+     "=",
+     "."
+    ]
+   },
+   "target": ","
+  },
+  {
+   "context_len": 483,
+   "context_sha256": "c59febbe7a2189118700c9d1c6dc35f36c85fad6c77e3803ecbb059cb9af2eee",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "=",
+     "[",
+     ":",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "\"",
+     "=",
+     ")",
+     "\"\""
+    ],
+    "word10_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word10_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ],
+    "word3_add-k": [
+     "(",
+     "\"",
+     "\"\"",
+     ")",
+     "*"
+    ],
+    "word3_backoff": [
+     "(",
+     ",",
+     ")",
+     "=",
+     "."
+    ]
+   },
+   "target": "("
+  },
+  {
+   "context_len": 552,
+   "context_sha256": "eab7918de22adeb084c8319d9093885f5a36c77abbf34c225e744b0075dc944b",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ".",
+     "(",
+     ":",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ".",
+     "(",
+     "table_centered",
+     "table_with_empty_cells"
+    ],
+    "word10_add-k": [
+     "=",
+     ".",
+     "table_centered",
+     "table_with_empty_cells",
+     "\""
+    ],
+    "word10_backoff": [
+     "=",
+     ".",
+     "import",
+     "[",
+     ")"
+    ],
+    "word3_add-k": [
+     "=",
+     ".",
+     "table_centered",
+     "table_with_empty_cells",
+     "\""
+    ],
+    "word3_backoff": [
+     "=",
+     ".",
+     "import",
+     "[",
+     ")"
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 641,
+   "context_sha256": "bf54d85101e665c7a664a8d443dd40e74f33d83c58928ebdfbd8d11ea537283d",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "=",
+     ".",
+     "(",
+     ":",
+     ","
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "=",
+     ".",
+     "(",
+     "table_centered",
+     "table_with_empty_cells"
+    ],
+    "word10_add-k": [
+     "=",
+     ".",
+     "table_centered",
+     "table_with_empty_cells",
+     "\""
+    ],
+    "word10_backoff": [
+     "=",
+     ".",
+     "import",
+     "[",
+     ")"
+    ],
+    "word3_add-k": [
+     "=",
+     ".",
+     "table_centered",
+     "table_with_empty_cells",
+     "\""
+    ],
+    "word3_backoff": [
+     "=",
+     ".",
+     "import",
+     "[",
+     ")"
+    ]
+   },
+   "target": "."
+  },
+  {
+   "context_len": 914,
+   "context_sha256": "4b17af5729b26b806a0f6f6e04e92a467f795bea03aadcaa4973e2f70539d417",
+   "file": "Textualize__rich/examples/export.py",
+   "predictions": {
+    "ast": [
+     "(",
+     "=",
+     "[",
+     ":",
+     "."
+    ],
+    "hybrid_word10_add-k_ast_0.55": [
+     "(",
+     "writelines",
+     "=",
+     "\"",
+     ")"
+    ],
+    "word10_add-k": [
+     "(",
+     "writelines",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word10_backoff": [
+     "(",
+     "writelines",
+     ",",
+     ")",
+     "="
+    ],
+    "word3_add-k": [
+     "(",
+     "writelines",
+     "\"",
+     "\"\"",
+     ")"
+    ],
+    "word3_backoff": [
+     "(",
+     "writelines",
+     ",",
+     ")",
+     "="
+    ]
+   },
+   "target": "("
+  }
+ ],
+ "test_files": [
+  "Textualize__rich/rich/constrain.py",
+  "Textualize__rich/examples/group.py",
+  "Textualize__rich/tests/test_layout.py",
+  "Textualize__rich/rich/_emoji_codes.py",
+  "Textualize__rich/examples/padding.py",
+  "Textualize__rich/rich/_unicode_data/unicode9-0-0.py",
+  "Textualize__rich/tests/test_console.py",
+  "Textualize__rich/rich/__init__.py",
+  "Textualize__rich/tests/test_live_render.py",
+  "Textualize__rich/examples/export.py"
+ ],
+ "top_k": 5,
+ "train_files": [
+  "Textualize__rich/rich/_unicode_data/unicode6-3-0.py",
+  "Textualize__rich/tests/test_color_triplet.py",
+  "Textualize__rich/examples/downloader.py",
+  "Textualize__rich/examples/cp_progress.py",
+  "Textualize__rich/tests/test_columns.py",
+  "Textualize__rich/tests/test_rule.py",
+  "Textualize__rich/tests/test_unicode_data.py",
+  "Textualize__rich/rich/syntax.py",
+  "Textualize__rich/rich/pager.py",
+  "Textualize__rich/tests/test_file_proxy.py",
+  "Textualize__rich/examples/fullscreen.py",
+  "Textualize__rich/tests/_card_render.py",
+  "Textualize__rich/rich/_unicode_data/unicode5-0-0.py",
+  "Textualize__rich/rich/_wrap.py",
+  "Textualize__rich/tests/test_markdown.py",
+  "Textualize__rich/rich/_unicode_data/unicode6-1-0.py",
+  "Textualize__rich/examples/table_movie.py",
+  "Textualize__rich/examples/log.py",
+  "Textualize__rich/rich/terminal_theme.py",
+  "Textualize__rich/rich/layout.py",
+  "Textualize__rich/rich/_log_render.py",
+  "Textualize__rich/rich/_windows_renderer.py",
+  "Textualize__rich/rich/errors.py",
+  "Textualize__rich/tests/test_jupyter.py",
+  "Textualize__rich/tests/test_cells.py",
+  "Textualize__rich/examples/jobs.py",
+  "Textualize__rich/examples/top_lite_simulator.py",
+  "Textualize__rich/tests/test_prompt.py",
+  "Textualize__rich/tests/test_null_file.py",
+  "Textualize__rich/examples/rainbow.py",
+  "TheAlgorithms__Python/digital_image_processing/filters/bilateral_filter.py",
+  "TheAlgorithms__Python/sorts/power_sort.py",
+  "TheAlgorithms__Python/maths/perfect_square.py",
+  "TheAlgorithms__Python/data_structures/stacks/stock_span_problem.py",
+  "TheAlgorithms__Python/data_structures/kd_tree/tests/test_kdtree.py",
+  "TheAlgorithms__Python/project_euler/problem_207/sol1.py",
+  "TheAlgorithms__Python/ciphers/rot13.py",
+  "TheAlgorithms__Python/project_euler/problem_587/sol1.py",
+  "TheAlgorithms__Python/project_euler/problem_009/sol3.py",
+  "TheAlgorithms__Python/ciphers/porta_cipher.py",
+  "TheAlgorithms__Python/financial/annuity_due_future_value.py",
+  "TheAlgorithms__Python/web_programming/crawl_google_scholar_citation.py",
+  "TheAlgorithms__Python/maths/dual_number_automatic_differentiation.py",
+  "TheAlgorithms__Python/backtracking/generate_parentheses_iterative.py",
+  "TheAlgorithms__Python/hashes/hamming_code.py",
+  "TheAlgorithms__Python/graphs/dijkstra_binary_grid.py",
+  "TheAlgorithms__Python/data_structures/kd_tree/build_kdtree.py",
+  "TheAlgorithms__Python/sorts/circle_sort.py",
+  "TheAlgorithms__Python/backtracking/combination_sum.py",
+  "TheAlgorithms__Python/scripts/validate_solutions.py",
+  "TheAlgorithms__Python/physics/center_of_mass.py",
+  "TheAlgorithms__Python/data_structures/arrays/rotate_array.py",
+  "TheAlgorithms__Python/searches/fibonacci_search.py",
+  "TheAlgorithms__Python/physics/light_aberration.py",
+  "TheAlgorithms__Python/maths/trailing_zeroes.py",
+  "TheAlgorithms__Python/project_euler/problem_234/sol1.py",
+  "TheAlgorithms__Python/graphs/dijkstra.py",
+  "TheAlgorithms__Python/linear_algebra/gaussian_elimination.py",
+  "TheAlgorithms__Python/conversions/rgb_hsv_conversion.py",
+  "TheAlgorithms__Python/project_euler/problem_002/sol3.py"
+ ]
+}

@@ -220,3 +220,6 @@ __marimo__/
 .streamlit/secrets.toml
 .DS_Store
 data/raw/
+
+# Keep the run logs of the experiments (the report cites them)
+!experiments/results/**/*.log
