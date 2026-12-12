@@ -12,13 +12,13 @@
 
 
 # Framework for building the code-completion API.
-fastapi
+fastapi==0.168.0
 
 # ASGI server used to run the FastAPI application.
-uvicorn
+uvicorn==0.56.0
 
 # Data validation for API requests and responses.
-pydantic
+pydantic==2.14.4
 
 
 # AST Parsing and Syntax Analysis
@@ -26,11 +26,11 @@ pydantic
 
 # Tree-sitter parsing library for analyzing Python
 # code, including incomplete or partially typed code.
-tree-sitter
+tree-sitter==0.27.0
 
 # Python grammar used by Tree-sitter to parse
 # Python source code.
-tree-sitter-python
+tree-sitter-python==0.25.0
 
 
 # Testing
@@ -38,7 +38,19 @@ tree-sitter-python
 
 # Framework for running automated unit tests,
 # including n-gram and parser tests.
-pytest
+pytest==9.2.0
+
+# HTTP client behind FastAPI's TestClient, used by the
+# editor server tests.
+httpx==0.29.0
+
+
+# Charts (optional)
+
+
+# Draws the result charts. Only needed for plotting;
+# the models, the tests and the editor server run without it.
+matplotlib==3.11.2
 
 
 # Standard Library (No Installation Required)
