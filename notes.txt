@@ -3,9 +3,8 @@ MINI COPILOT NOTES
 
 These are my notes for the Mini Copilot project. They record the early part
 of the work: what each finished file does, how to run it, how the models are
-tested, and the first cross validation results (up to the word n gram sweep).
-They are in first person because they are my record of the work. The README
-and docs/report.md describe the project as it is now.
+tested, and the first cross validation results (up to the word n gram
+sweep). The README and docs/report.md describe the project as it is now.
 
 CONTENTS
 
@@ -14,12 +13,8 @@ CONTENTS
     2.3 Setting up and running everything
     2.4 How the models are tested
     2.5 Results for the AST model
-    2.6 Results for the base model (n gram)
+    2.6 Results for the n gram model
   PART 3. KNOWN FIXES
-
-The section numbers start at 2.2 because the other sections of the first
-version were dropped. The numbers that remain are the ones that the README and
-the report cite.
 
 ============================================================================
 PART 2. THE WORK SO FAR
@@ -77,9 +72,9 @@ BACKEND/MINI_COPILOT/MODELS
 
 - models/base.py: defines Predictor, the shape every model must have (a
   name, train and predict). Used by ngram.py, ast_model.py and hybrid.py.
-- models/ngram.py: the base model (my teammate's). Counts what follows each
-  context at word or char level. Built on base.py and uses tokenizer.py. Run
-  by cross_validation.py through run_ngram_cv.py.
+- models/ngram.py: the n gram model (my teammate's). Counts what follows
+  each context at word or char level. Built on base.py and uses
+  tokenizer.py. Run by cross_validation.py through run_ngram_cv.py.
 - models/ast_model.py: the AST model. Counts what follows each syntax slot.
   Built on base.py and uses tolerant_parser.py. Run by cross_validation.py
   through run_ast_cv.py.
@@ -111,8 +106,9 @@ BACKEND/TESTS
 - test_tokenizer.py checks the tokenizer rules.
 - test_simulate.py checks the test question maker.
 - test_metrics.py checks the metric formulas.
-- test_patterns.py checks one finished helper in the analysis part,
-  count_if_chain.
+- test_patterns.py was the first test of the analysis part. The tests that
+  came later (hybrid, character model, analysis rules, editor server and
+  scripts) are listed in the README.
 
 2.3 Setting up and running everything
 =====================================
@@ -125,20 +121,12 @@ Step 1. Install what you need.
 Everyone on the team uses the same Python (3.13) and the same package
 versions, so the numbers match on every computer. The tool uv sets this up
 and downloads Python 3.13 by itself, so it does not matter which Python the
-computer already has.
-
-- Install uv once. On a Mac this is brew install uv.
-- From the top folder of the repo, make the environment once: uv venv, with
-  the python option set to 3.13 and the folder name .venv.
-- Switch it on in every new terminal: source .venv/bin/activate (on Windows,
-  .venv\Scripts\activate).
-- Install the packages once, inside it: uv pip install, with the
-  requirements option and the file requirements.txt, which lists the pinned
-  versions.
-- Check with python, then the version option. It should say 3.13.
-
-The folder .venv is already ignored by git. The README lists the exact
-commands.
+computer already has. The README lists the exact commands. In short: install
+uv, make the .venv environment with Python 3.13, switch it on in every new
+terminal with source .venv/bin/activate (on Windows,
+.venv\Scripts\activate), install the pinned packages from requirements.txt,
+and check that python reports version 3.13. The folder .venv is already
+ignored by git.
 
 Step 2. Download the data once. It needs internet.
 
@@ -171,11 +159,11 @@ Step 5. Run the n gram cross validation. From the top folder of the repo:
 
 This runs all 20 settings (word and char, order 1 to 10) with backoff
 smoothing and writes experiments/results/ngram_cv_summary.csv. To use add k
-instead, give the smoothing option the value add-k. Each word level setting
-can take around 10 minutes (order 7 with backoff took 590 seconds in a test
-run), so the 10 word settings alone can take well over an hour. The char level
-settings are much slower. The char model had four bugs, which are fixed now
-(PART 3), and its sweep is run by scripts/run_char_cv.py.
+instead, change the smoothing option as the README shows. Each word level
+setting can take around 10 minutes (order 7 with backoff took 590 seconds in
+a test run), so the 10 word settings alone can take well over an hour. The
+char level settings are much slower. The char model had four bugs, which are
+fixed now (PART 3), and its sweep is run by scripts/run_char_cv.py.
 
 Each cross validation run also saves its summary as a JSON file in
 experiments/results, named after the model. The n gram name does not
@@ -194,7 +182,7 @@ TEST 1. DOES THE CODE WORK? (AUTOMATIC TESTS)
 These are small checks written with pytest. Each one feeds a model a tiny
 piece of code and checks an obvious answer, for example that an AST model
 suggests else right after an if body, or that a model never crashes on junk
-input. They run in under a second and they tell me when a change breaks
+input. They run in about 1.5 seconds and they tell me when a change breaks
 something. They do not say how good the suggestions are on real code.
 
 TEST 2. HOW GOOD ARE THE SUGGESTIONS? (CROSS VALIDATION)
@@ -238,8 +226,7 @@ in all 14,665 questions on the corrected folds:
 
 So more than half of all questions ask for a small structural word, which is
 why the models can reach a top1 near 0.4 without being good at guessing
-names. I counted these with a short one-off script that is not part of the
-repo.
+names.
 
 The run prints one line per fold, in this form:
 
@@ -297,16 +284,16 @@ WHAT THESE NUMBERS MEAN
   the same while training on about 30 percent fewer files, so it does not
   need much data.
 
-2.6 Results for the base model (n gram)
-=======================================
+2.6 Results for the n gram model
+================================
 
-How these were produced: the n gram model on main (models/ngram.py), word
-level, k 1.0, cross validated on the same corrected folds and the same
-questions as the AST model, once with add k and once with backoff for every
-order. The tables show the mean and the spread over the 5 folds, written as
-mean plus or minus spread. For top1, top5 and valid a higher number is
-better. For edit distance a lower number is better. The char level is not in
-these tables; its results are in experiments/results/char/.
+How these were produced: the n gram model (models/ngram.py), word level, k
+1.0, cross validated on the same corrected folds and the same questions as
+the AST model, once with add k and once with backoff for every order. The
+tables show the mean and the spread over the 5 folds, written as mean plus
+or minus spread. For top1, top5 and valid a higher number is better. For
+edit distance a lower number is better. The char level is not in these
+tables; its results are in experiments/results/char/.
 
 WORD LEVEL, ORDER 3, BACKOFF (the default of run_ngram_cv.py)
 
@@ -355,8 +342,8 @@ WHAT I NOTICE
 - The big jump is from n 1 to n 3. Top1 goes from 0.0706 to 0.3605. A
   unigram has no context, so it keeps suggesting the same common words
   whatever is typed.
-- After n 4 the gains are small. With backoff, from n 4 to n 10, top1 goes from
-  0.3900 to 0.4123 and top5 from 0.6209 to 0.6294.
+- After n 4 the gains are small. With backoff, from n 4 to n 10, top1 goes
+  from 0.3900 to 0.4123 and top5 from 0.6209 to 0.6294.
 - Backoff beats add k on top1 at 9 of the 9 orders from 2 to 10, and on
   valid at 9 of them. The gap is biggest on top5 and valid. With
   add k this model only uses the longest context it has seen, so a context
@@ -373,12 +360,12 @@ WHAT I NOTICE
 PART 3. KNOWN FIXES
 ============================================================================
 
-These are the four bugs that the char level beam search in models/ngram.py had
-in its first version. All four are fixed, and
+These are the four bugs that the char level beam search in models/ngram.py
+had in its first version. All four are fixed, and
 backend/tests/test_ngram_char.py checks the fixes.
 
-- Fixed: after a finished word like print, it only extended the word instead of
+- After a finished word like print, it only extended the word instead of
   suggesting what comes next.
-- Fixed: paths that started with a space were dropped.
-- Fixed: operators like == and strings stopped after one character.
-- Fixed: short tokens won too often.
+- Paths that started with a space were dropped.
+- Operators like == and strings stopped after one character.
+- Short tokens won too often.

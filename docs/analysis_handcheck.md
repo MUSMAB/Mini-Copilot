@@ -1,14 +1,14 @@
-# Hand check of the code-analysis findings on real code
+# Checking the analysis findings on real code
 
-This page records how we checked, by hand, a random sample of what the four analysis rules (`backend/mini_copilot/analysis/patterns.py`) flag in real code. It supports Section 7.4 of [report.md](report.md) and the code-analysis item in the README.
+We checked a random sample of what the four analysis rules (`backend/mini_copilot/analysis/patterns.py`) flag in real code. See Section 7.4 of [report.md](report.md).
 
 ## What we did
 
-1. We ran `find_patterns` over all 2,409 `.py` files in `data/raw` (the ten dataset projects, before cleaning). It reported **189 findings**: 149 `range_len`, 28 `list_membership_in_loop`, 7 `nested_same_iterable` and 5 `if_chain`, in 118 files.
-2. We drew **20 findings at random with seed 329, 5 per rule**. Twenty findings over four rules is 5 each, and `if_chain` has exactly 5 findings, so every `if_chain` finding is in the sample. The other three rules were sampled from their own findings.
+1. We ran `find_patterns` over all 2,409 `.py` files in `data/raw` (the ten dataset projects, before cleaning). It reported 189 findings: 149 `range_len`, 28 `list_membership_in_loop`, 7 `nested_same_iterable` and 5 `if_chain`, in 118 files.
+2. We drew 20 findings at random with seed 329, 5 per rule. `if_chain` has only 5 findings, so all of them are in the sample; the other three rules were sampled from their own findings.
 3. We opened each location in `data/raw`, read the surrounding code, and answered two questions.
 
-The sample was drawn with this code, run with `.venv/bin/python` (3.13). The findings are sorted by file path, then line, then rule, and the rules are taken in alphabetical order.
+The sample was drawn with this code (Python 3.13):
 
 ```python
 import random
@@ -34,10 +34,10 @@ for rule in ("if_chain", "list_membership_in_loop", "nested_same_iterable", "ran
 
 ### The two questions
 
-- **Correct?** Is the rule's message true of the code? For example, `range_len` says the loop uses `range(len(x))` "just to index into it", so it is correct only if the loop really indexes `x`. A correct finding is a **true positive**. An incorrect one is a **false positive**.
-- **Useful?** Would the suggested change be a sensible thing to do here? We say no if the change would not fit the code (the list grows inside the loop, the bodies are long, the index is needed anyway), would change what the code does, or would gain nothing. This is our judgement, and we ask it because a correct finding can still be unhelpful.
+- Correct? Is the rule's message true of the code? For example, `range_len` says the loop uses `range(len(x))` "just to index into it", so it is correct only if the loop really indexes `x`. A correct finding is a true positive. An incorrect one is a false positive.
+- Useful? Would the suggested change be a sensible thing to do here? We say no if the change would not fit the code (the list grows inside the loop, the bodies are long, the index is needed anyway), would change what the code does, or would gain nothing.
 
-One person judged each location once. The check was not blind and nobody checked our answers.
+One person judged each one, and nobody double-checked.
 
 ## The 20 findings
 
@@ -76,11 +76,11 @@ Locations are relative to `data/raw/`.
 | `range_len` | 149 | 5 | 4 of 5 | 3 of 5 |
 | **Overall** | **189** | **20** | **19 of 20 (95%)** | **5 of 20 (25%)** |
 
-**Precision, meaning the share of findings that are true positives:** 100% for `if_chain`, `list_membership_in_loop` and `nested_same_iterable`, 80% for `range_len`, and 95% overall (19 of 20). The 95% confidence interval for 19 of 20 (Wilson) is 76% to 99%. For a rule that was right 5 of 5, the lower end of that interval is 57%, and for `range_len` (4 of 5) the interval is 38% to 96%, so the per-rule figures are rough.
+Precision (the share of findings that are true positives) is 100% for `if_chain`, `list_membership_in_loop` and `nested_same_iterable`, 80% for `range_len`, and 95% overall (19 of 20). With 20 samples the 95% confidence interval is roughly 76% to 99%, and five samples per rule tell us little.
 
 ## What this tells us
 
-- **The rules are accurate about what they report.** In 19 of 20 locations the message described the code correctly. The one false positive is a `range(len(x))` loop that never indexes `x`. The rule could skip a loop whose variable is never used, or is named `_`.
-- **A correct finding is often not a useful one.** Only 5 of 20 were worth acting on. Every `nested_same_iterable` finding in the sample was an all-pairs loop that the algorithm needs. For `list_membership_in_loop` the advice "build a set before the loop" often does not fit, because the list is built inside the loop. `range_len` was the most useful rule (3 of 5).
-- **These numbers are rough.** The sample is small (5 per rule), 13 of the 20 locations are in TheAlgorithms/Python (a collection of short educational algorithms), and two findings (13 and 14) come from one file. The sample is 5 per rule, not in proportion to the findings, and `range_len` is 149 of the 189 findings, so the 95% is not a precision over all 189.
-- **We measured precision only.** We did not look for places the rules miss, so there is no recall.
+- The rules are accurate about what they report. In 19 of 20 locations the message described the code correctly. The one false positive is a `range(len(x))` loop that never indexes `x`. The rule could skip a loop whose variable is never used, or is named `_`.
+- A correct finding is often not a useful one. Only 5 of 20 were worth acting on. Every `nested_same_iterable` finding in the sample was an all-pairs loop that the algorithm needs. For `list_membership_in_loop` the advice "build a set before the loop" often does not fit, because the list is built inside the loop. `range_len` was the most useful rule (3 of 5).
+- These numbers are rough. The sample is small, 13 of the 20 locations are in TheAlgorithms/Python (a collection of short educational algorithms), and two findings (13 and 14) come from one file. Because it is 5 per rule and `range_len` is 149 of the 189 findings, the 95% is not a precision over all 189.
+- We measured precision only. We did not look for places the rules miss, so there is no recall.
