@@ -255,15 +255,19 @@ The assignment asks us to check a prediction for syntax compliance. `completes_t
 
 **Hybrid (weighted reciprocal-rank fusion).** `HybridModel` asks the n-gram and the AST model for their top 15, and gives each token a score:
 
-```
+```text
 score(token) = w * (1 / rank in the n-gram list) + (1 - w) * (1 / rank in the AST list)
 ```
 
 A token missing from a list contributes 0 for that list. The tokens are sorted by score (ties alphabetically) and the top k are returned. `w` is the **n-gram weight**. We use the word 10-gram as the n-gram.
 
-This formula has a useful property. A token ranked first by the n-gram scores at least `w`. Any other token scores at most `(1 - w) + w/2` (first in the AST list, second in the n-gram list), which is `1 - w/2`. So if `w > 2/3`, the n-gram's first pick can never be beaten. By the same argument, if `w < 1/3` the AST model's first pick can never be beaten. The hybrid's top1 should therefore equal one parent's top1 exactly at the two ends. We use this as a check on the sweep in Section 5.4.
+We initially developed the hybrid using a **55:45 weighting**, giving 55% weight to the word 10-gram and 45% to the AST model. This gave slightly more importance to the n-gram's stronger top-1 predictions while still benefiting from the AST model's higher top-5 accuracy and syntax awareness.
+
+This formula has a useful property. A token ranked first by the n-gram scores at least `w`. Any other token scores at most `(1 - w) + w/2` (first in the AST list, second in the n-gram list), which is `1 - w/2`. So if `w > 2/3`, the n-gram's first pick can never be beaten. By the same argument, if `w < 1/3`, the AST model's first pick can never be beaten. The hybrid's top-1 prediction should therefore equal one parent's top-1 prediction at these extremes. We use this as a check on the weight sweep in Section 5.4.
 
 **Filtered hybrid.** `FilteredHybridModel` is the original plan's "drop suggestions that break the syntax" combination. It asks the hybrid for 30 candidates, keeps the first k that pass the validity check of Section 3.6, and returns them in the hybrid's order. If none pass, it returns nothing rather than a suggestion that breaks the syntax.
+
+After comparing different weights and smoothing methods using five-fold cross-validation, we retained our original **55:45 weighting**, using interpolated backoff smoothing for the word 10-gram. We then applied syntax filtering to create our final selected model, the **filtered hybrid**. Section 5.4 presents the weight comparisons, while Section 8.4 discusses why we retained this configuration.
 
 ### 3.8 The editor
 
@@ -302,9 +306,13 @@ These times include prediction, not only training, and other jobs were running o
 
 ### 4.1 How a test question is made
 
-`evaluation/simulate.py` pretends to type a file. It lists every token of the file except comments, layout tokens and the first token, picks up to 20 of them at random, and for each one cuts the file right before the token. The text before the cut is the **context** and the token is the **target**. An f-string counts as one target on every Python version.
+### 4.1 How a test question is made
 
-The random choice is seeded with `"329:" + the file length`, so every model sees the same questions. Across the five folds there are 14,665 questions: 3,022, 2,886, 2,944, 2,894 and 2,919 (`experiments/results/hybrid_sweep/run.log`).
+We use `evaluation/simulate.py` to simulate code completion by truncating a Python file at different token positions. For each file, the script identifies eligible tokens, excluding comments, layout tokens and the first token, and randomly selects up to 20 positions.
+
+At each selected position, the code before the token becomes the **context**, while the actual next token in the original file becomes the **target**. The model receives only the context and produces up to five ranked suggestions. We then compare these suggestions with the target using the evaluation metrics described in Section 4.2.
+
+We use a fixed random seed based on `"329:" + the file length` to make the sampled questions reproducible. All models are evaluated on the same questions for a fair comparison. Across the five cross-validation folds, this produced **14,665 questions**, distributed as 3,022, 2,886, 2,944, 2,894 and 2,919 questions respectively (`experiments/results/hybrid_sweep/run.log`). An f-string is treated as one target token regardless of Python version.
 
 ### 4.2 The four metrics
 
@@ -319,9 +327,13 @@ Top1, top5 and edit distance count every question, so a model that returns nothi
 
 ### 4.3 Cross-validation
 
-For each of the 5 folds, we train a fresh model on the other four folds (about 600 files) and test on the held-out fold (about 150 files), using the questions of Section 4.1. We report the **mean over the 5 folds** and the **standard deviation across the 5 fold scores**. The standard deviation is the population standard deviation (`statistics.pstdev`, dividing by 5), as written by `evaluation/cross_validation.py`. With only 5 folds it is a rough guide to how much the result moves from one set of files to another.
+We use five-fold cross-validation to evaluate each model. In each fold, we train a fresh model on the other four folds (approximately 600 files) and evaluate it on the remaining fold (approximately 150 files), using the test questions described in Section 4.1. This process is repeated five times, so every training-set file is used for validation exactly once.
 
-Every model gets the same files, folds and questions, so the numbers can be compared directly.
+For each evaluation metric, we report the **mean and standard deviation (SD) across the five folds**. The mean represents the model's average performance across the folds, while the SD measures how much its performance varies between them. A smaller SD indicates more consistent results across the five validation sets, whereas a larger SD indicates greater variation.
+
+We calculate the population standard deviation using `statistics.pstdev` (dividing by 5), as implemented in `evaluation/cross_validation.py`. Because we have only five folds, the SD provides a descriptive measure of variation rather than a precise estimate of uncertainty or statistical significance.
+
+All models are evaluated using the same data splits and test questions, allowing us to compare their performance fairly.
 
 ### 4.4 Held-out test procedure
 
@@ -782,6 +794,8 @@ The editor comparison (Section 6.2) is one person typing one task, so it gives o
 - In both sessions every accepted suggestion was at rank 1, so in this use top1 mattered more to us than top5, even though the hybrid's top5 is its strongest number.
 - Latency matters in an editor and not in the offline table. It was not a problem: at a half-typed word the median for the filtered hybrid was 33.2 ms, against 11.2 ms for the word 10-gram (Section 6.3).
 - Acceptance depends on how often a useful suggestion is shown and on how much the programmer trusts the popup, which no offline metric measures.
+
+**Which model was better overall?** In our limited editor sessions, the AST model felt more helpful for punctuation and Python syntax and had a higher suggestion-acceptance rate. However, the filtered hybrid was more useful for variable and function names and consistently achieved better top1, top5 and edit distance in cross-validation and on the held-out test set. We therefore selected the **filtered hybrid as our preferred overall model**, while recognizing that the AST model may provide a better experience for syntax-heavy coding tasks. A larger user study involving multiple programmers and different coding tasks would be needed to determine which model offers the better coding experience consistently.
 
 ### 8.11 How to improve
 
