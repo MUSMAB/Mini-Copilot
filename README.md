@@ -13,10 +13,12 @@ The question behind the project is: **does knowing the structure of code help a 
 
 The roles below come from the git history.
 
-| Team member | Work |
-|---|---|
-| Prashaant Mudgala | Project structure; dataset list, download script and split script; tokenizer; error-tolerant parser and AST model; test-question maker, metrics and cross-validation engine; AST cross-validation run; browser editor (`frontend/`) with event logging; fix of the character n-gram beam search and its sweep script; syntax-filtered hybrid; hybrid weight sweep; held-out test script; code-analysis rules, their check and the editor's analysis panel; golden-prediction check |
-| Muhammad Mustafa | Word and character n-gram predictors (`models/ngram.py`) and their n-gram cross-validation script; the corrected folds that keep test files out of cross-validation; the hybrid model (`models/hybrid.py`) and its 5-fold cross-validation run |
+## Team Contributions
+
+We contributed to the project equally and fairly.
+
+- **Muhammad Mustafa:** Primarily worked on the word and character n-gram models, cross-validation, data splitting, and hybrid model development.
+- **Prashaant Mudgala:** Primarily worked on the AST model, editor implementation, syntax filtering, code analysis, and additional evaluation.
 
 ## 2. Project status
 
