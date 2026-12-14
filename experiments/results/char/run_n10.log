@@ -1,0 +1,7 @@
+char-10gram fold 0: top1=0.3832  top5=0.5751  edit_distance=0.5743  valid=0.8547
+char-10gram fold 1: top1=0.3586  top5=0.5593  edit_distance=0.5990  valid=0.8489
+char-10gram fold 2: top1=0.3740  top5=0.5686  edit_distance=0.5778  valid=0.8458
+char-10gram fold 3: top1=0.3739  top5=0.5760  edit_distance=0.5797  valid=0.8635
+char-10gram fold 4: top1=0.3799  top5=0.5800  edit_distance=0.5764  valid=0.8609
+char-10gram: saved /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char-10gram_backoff_cv.json (4506.6s)
+Saved 1 configuration summaries to /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char_cv_summary_backoff.csv

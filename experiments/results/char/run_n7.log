@@ -1,0 +1,7 @@
+char-7gram fold 0: top1=0.3332  top5=0.5496  edit_distance=0.6227  valid=0.8246
+char-7gram fold 1: top1=0.3077  top5=0.5301  edit_distance=0.6483  valid=0.8333
+char-7gram fold 2: top1=0.3298  top5=0.5404  edit_distance=0.6229  valid=0.8125
+char-7gram fold 3: top1=0.3172  top5=0.5453  edit_distance=0.6342  valid=0.8352
+char-7gram fold 4: top1=0.3193  top5=0.5481  edit_distance=0.6311  valid=0.8373
+char-7gram: saved /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char-7gram_backoff_cv.json (4036.7s)
+Saved 1 configuration summaries to /Users/prashaantmudgala/Mini-Copilot/experiments/results/char/char_cv_summary_backoff.csv

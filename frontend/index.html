@@ -71,6 +71,12 @@ select { width: 100%; margin-bottom: 10px; padding: 7px 10px; font: 15px var(--s
 .compare li .text { overflow-wrap: anywhere; }
 .compare li .tag { color: var(--mute); font: 12px var(--sans); }
 .compare li.shared .text { font-weight: 700; }
+.findings { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.findings li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.findings li:first-child { border-top: 0; }
+.findings .ln { color: var(--mute); font: 12px var(--mono); padding-top: 1px; }
+.findings .what small { display: block; color: var(--mute); }
+.findings li.none { display: block; color: var(--mute); }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .figs div { background: var(--zone); border-radius: 6px; padding: 8px 10px; }
 .figs b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
@@ -128,6 +134,12 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
     </div>
 
     <div class="card">
+      <h2>Common patterns</h2>
+      <p class="sub">Checked half a second after you stop typing.</p>
+      <ul class="findings" id="findingsList"><li class="none">Nothing to flag yet.</li></ul>
+    </div>
+
+    <div class="card">
       <h2>This session</h2>
       <div class="figs">
         <div><b id="statAccepted">0</b><small>suggestions accepted</small></div>
@@ -177,7 +189,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   const RESULTS = [
     { id: "ngram", name: "Word 10-gram", cells: ["0.412 ± 0.016", "0.629 ± 0.012", "0.549 ± 0.016", "0.919 ± 0.004"] },
     { id: "ast", name: "AST", cells: ["0.368 ± 0.007", "0.660 ± 0.006", "0.597 ± 0.007", "0.973 ± 0.003"] },
-    { id: "hybrid", name: "Hybrid", cells: ["0.433 ± 0.015", "0.688 ± 0.012", "0.532 ± 0.015", "0.902 ± 0.004"] }
+    { id: "hybrid", name: "Hybrid (filtered)", cells: ["0.447 ± 0.012", "0.711 ± 0.012", "0.518 ± 0.011", "1.000 ± 0.000"] }
   ];
 
   const KEYWORDS = new Set(("False None True and as assert async await break class continue def del elif else except " +
@@ -201,6 +213,16 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   let timer = null;
   let lastData = null;
   let stats = { accepted: 0, rankSum: 0, saved: 0, ignored: 0 };
+  let popupPrefix = "";
+  let analysisTimer = null;
+  let analysisId = 0;
+  const RULE_NAMES = {
+    if_chain: "Long if/elif chain",
+    range_len: "range(len(...)) loop",
+    list_membership_in_loop: "List lookup in a loop",
+    nested_same_iterable: "Nested loops, same list"
+  };
+  const SESSION = new Date().toISOString().replace(/[^0-9A-Za-z]/g, "-");
   const LINE_H = 22;
   const PAD = 12;
   const PAD_X = 14;
@@ -248,6 +270,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
     for (let i = 1; i <= lines; i++) nums += i + (i < lines ? "\n" : "");
     gutter.textContent = nums;
     syncScroll();
+    scheduleAnalysis();
   }
 
   function syncScroll() {
@@ -273,6 +296,51 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   }
 
   // ---------- server calls ----------
+
+  // Reports one editor event. Fire and forget: never awaited, and a failure is ignored.
+  function logEvent(event, rank, text, prefix) {
+    try {
+      fetch("/api/log", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: SESSION, model: active, event: event, rank: rank, text: text, prefix: prefix }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (err) { /* logging must never get in the way of typing */ }
+  }
+
+  function scheduleAnalysis() {
+    clearTimeout(analysisTimer);
+    analysisTimer = setTimeout(fetchFindings, 500);
+  }
+
+  async function fetchFindings() {
+    const id = ++analysisId;
+    let data;
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: editor.value })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      data = await res.json();
+    } catch (err) {
+      if (id === analysisId) renderFindings(null);
+      return;
+    }
+    if (id !== analysisId) return; // an older response arrived late, ignore it
+    renderFindings(data.findings);
+  }
+
+  function renderFindings(list) {
+    const box = $("findingsList");
+    if (list === null) { box.innerHTML = '<li class="none">Pattern check unavailable.</li>'; return; }
+    if (!list.length) { box.innerHTML = '<li class="none">Nothing to flag.</li>'; return; }
+    box.innerHTML = list.map((f) =>
+      '<li><span class="ln">Line ' + f.line + '</span><span class="what"><b>' + escapeHtml(RULE_NAMES[f.rule] || f.rule) + "</b> " +
+      escapeHtml(f.message) + "<small>" + escapeHtml(f.suggestion) + "</small></span></li>").join("");
+  }
 
   function scheduleSuggest(showPopup) {
     clearTimeout(timer);
@@ -322,6 +390,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function openPopup(prefix) {
     const wasOpen = popupOpen;
     popupOpen = true;
+    popupPrefix = prefix;
     selected = 0;
     if (!wasOpen) arrowPresses = 0;
     popup.innerHTML = '<div class="head"><span>' + escapeHtml(labelOf(active)) + "</span><span>top " + rows.length + "</span></div><ol>" +
@@ -335,6 +404,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       }).join("") + "</ol>";
     popup.hidden = false;
     placePopup(prefix);
+    if (!wasOpen && rows.length) logEvent("shown", null, null, prefix);
   }
 
   function placePopup(prefix) {
@@ -350,7 +420,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   }
 
   function closePopup(countAsIgnored) {
-    if (popupOpen && countAsIgnored) { stats.ignored++; renderStats(); }
+    if (popupOpen && countAsIgnored) { stats.ignored++; renderStats(); logEvent("dismissed", null, null, popupPrefix); }
     popupOpen = false;
     popup.hidden = true;
   }
@@ -364,6 +434,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function accept(i) {
     const r = rows[i];
     if (!r) return;
+    logEvent("accepted", i + 1, r.text, popupPrefix);
     const cur = editor.selectionStart;
     editor.setRangeText(r.insert, cur - r.replace, cur, "end");
     stats.accepted++;
@@ -417,7 +488,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
   function renderSwitch() {
     $("modelSwitch").innerHTML = models.map((m) =>
       '<button type="button" data-id="' + m.id + '" aria-pressed="' + (m.id === active) + '"' + (m.available ? "" : " disabled") + ">" +
-      escapeHtml(m.label) + (m.available ? "" : "<small>not built yet</small>") + "</button>").join("");
+      escapeHtml(m.label) + (m.available ? "" : "<small>unavailable</small>") + "</button>").join("");
     $("compareSelect").innerHTML = models.filter((m) => m.available && m.id !== active).map((m) =>
       '<option value="' + m.id + '"' + (m.id === compare ? " selected" : "") + ">" + escapeHtml(m.label) + "</option>").join("");
     $("activeLabel").textContent = "model: " + labelOf(active);
@@ -513,7 +584,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       models = [
         { id: "ngram", label: "Word 10-gram", available: true },
         { id: "ast", label: "AST", available: true },
-        { id: "hybrid", label: "Hybrid", available: false }
+        { id: "hybrid", label: "Hybrid (filtered)", available: false }
       ];
       showBanner("Can't reach the server. Start it from the repo root with: python frontend/server.py");
     }

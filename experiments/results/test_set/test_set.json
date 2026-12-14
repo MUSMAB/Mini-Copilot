@@ -1,0 +1,69 @@
+{
+ "char-10gram": {
+  "config": {
+   "level": "char",
+   "n": 10,
+   "smoothing": "backoff"
+  },
+  "n_train_files": 749,
+  "n_test_files": 326,
+  "n_samples": 6429,
+  "top1": 0.3717529942448281,
+  "top5": 0.5728729195831389,
+  "edit_distance": 0.5849366691744606,
+  "valid": 0.8548763415772281
+ },
+ "word-10gram": {
+  "config": {
+   "level": "word",
+   "n": 10,
+   "smoothing": "backoff"
+  },
+  "n_train_files": 749,
+  "n_test_files": 326,
+  "n_samples": 6429,
+  "top1": 0.4153056462902473,
+  "top5": 0.6287136413128014,
+  "edit_distance": 0.5433262809517647,
+  "valid": 0.914916783325556
+ },
+ "ast": {
+  "config": {},
+  "n_train_files": 749,
+  "n_test_files": 326,
+  "n_samples": 6429,
+  "top1": 0.3583761082594494,
+  "top5": 0.6517343288225229,
+  "edit_distance": 0.6066622408897225,
+  "valid": 0.9674910561518121
+ },
+ "hybrid": {
+  "config": {
+   "ngram": "word-10gram",
+   "smoothing": "backoff",
+   "ngram_weight": 0.55
+  },
+  "n_train_files": 749,
+  "n_test_files": 326,
+  "n_samples": 6429,
+  "top1": 0.4282158967179966,
+  "top5": 0.705552963135791,
+  "edit_distance": 0.5340923877966536,
+  "valid": 0.943692642712708
+ },
+ "hybrid-filtered": {
+  "config": {
+   "ngram": "word-10gram",
+   "smoothing": "backoff",
+   "ngram_weight": 0.55,
+   "filtered": true
+  },
+  "n_train_files": 749,
+  "n_test_files": 326,
+  "n_samples": 6429,
+  "top1": 0.44174832788925184,
+  "top5": 0.7072639601804324,
+  "edit_distance": 0.5211450057047851,
+  "valid": 1
+ }
+}
